@@ -1,0 +1,32 @@
+<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reasey · រឿងរាសី</title><meta name="description" content="មើលរាសី ស្នេហ៍ និងការជួបគ្នាវិញ តាមរឿងគំនូរ។">
+<meta property="og:image" content="/reunion/img/1.webp">
+<style>
+@font-face{font-family:B;src:url(/assets/fonts/Battambang-Bold.ttf);font-display:swap}
+@font-face{font-family:R;src:url(/assets/fonts/Battambang-Regular.ttf);font-display:swap}
+*{margin:0;box-sizing:border-box}html,body{background:#000;height:100%}
+body{max-width:480px;margin:auto;color:#fff;font-family:R,sans-serif;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;flex-direction:column;align-items:center;padding:18px 0 0;text-decoration:none;color:#f6c686}.top img{height:64px}.top span{font-family:B;font-size:14px;margin-top:4px;letter-spacing:.5px}
+.site{display:block;text-align:center;color:#f6c686;font-family:B;font-size:15px;text-decoration:none;padding:4px 0 20px}
+.sl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 36px;scrollbar-width:none;width:100%}.sl::-webkit-scrollbar{display:none}
+a.p{flex:none;width:100%;aspect-ratio:3/4.4;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:center;background-size:cover;background-position:center 20%;color:#fff;text-decoration:none;border:1px solid #ffffff26;transition:transform .4s,opacity .4s}
+a.p:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 50%,#000c)}
+.n{position:absolute;top:12px;right:12px;z-index:2;font-size:12px;font-family:B;background:#000a;padding:3px 10px;border-radius:14px}
+.cap{position:absolute;left:0;right:0;bottom:22px;z-index:2;text-align:center;padding:0 12px}
+.yr{font:italic 700 30px Georgia,serif;letter-spacing:-2px;text-shadow:0 2px 10px #000}
+.ti{display:inline-block;position:relative;font-family:B;font-size:42px;line-height:1.4;text-shadow:0 3px 14px #000a;padding:0 10px}
+.ti:before{content:'';position:absolute;left:-8px;right:-8px;top:38%;height:42%;z-index:-1;border-radius:4px;transform:skewX(-12deg) rotate(-2deg);opacity:.85}
+.sub{font-size:16px;margin-top:2px;text-shadow:0 2px 8px #000}
+</style></head><body><a class="top" href="https://myreasey.com/"><img src="/assets/reasey-logo.svg" alt="Reasey"><span>REASEY</span></a><div class="sl" id="sl">
+<a class="p" href="/" style="background-image:url(/stories/kru.webp);background-position:center 10%"><span class="n">1 / 2</span><div class="cap"><div class="yr">2026</div><div class="ti" style="--c:#c8893a">ជួបលោកគ្រូ</div><div class="sub">តើជីវិតខ្ញុំនឹងមានអ្វីកើតឡើង...?</div></div></a>
+<a class="p" href="/reunion/" style="background-image:url(/reunion/img/1.webp)"><span class="n">2 / 2</span><div class="cap"><div class="yr">2026</div><div class="ti" style="--c:#7d8cff">ជួបគ្នាវិញ</div><div class="sub">យើងនៅមាននិស្ស័យនឹងគ្នាទេ...?</div></div></a>
+</div>
+<a class="site" href="https://myreasey.com/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>myreasey.com</a>
+<style>.ti:before{background:linear-gradient(90deg,var(--c),#b89cff)}</style>
+<script>
+const sl=document.getElementById('sl'),c=[...sl.children];let i=0,t;
+const go=k=>{i=(k+c.length)%c.length;sl.scrollTo({left:c[i].offsetLeft-36,behavior:'smooth'})};
+const auto=()=>{clearInterval(t);t=setInterval(()=>go(i+1),4000)};auto();
+sl.addEventListener('scroll',()=>{i=Math.round(sl.scrollLeft/(c[0].offsetWidth+12))},{passive:true});
+sl.addEventListener('touchstart',auto,{passive:true});
+</script></body></html>
