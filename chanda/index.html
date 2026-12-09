@@ -1,69 +1,270 @@
 <!DOCTYPE html>
 <html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>អ្នកគ្រូចន្ទា ទាយការជួបគ្នាវិញ – តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា? | Reasey</title>
+<meta property="og:image" content="/chanda/cover.webp">
 <style>
 @font-face{font-family:Bt;src:url(/assets/fonts/Battambang-Regular.ttf);font-display:swap}
 @font-face{font-family:Bt;font-weight:700;src:url(/assets/fonts/Battambang-Bold.ttf);font-display:swap}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#000;font-family:Bt,sans-serif;color:#fff}
-.app{position:relative;max-width:440px;height:100dvh;margin:0 auto;overflow:hidden;background:#000}
+html,body{background:#000;font-family:Bt,sans-serif;color:#fff}
+:root{--ac:#7b5cf0;--lv:#c4adf0}
+.app{position:relative;max-width:440px;margin:0 auto;background:#000;min-height:100dvh}
+.view{display:none}.view.on{display:block}
+/* stage (landing + chat) */
+.stage{position:relative;height:100dvh;overflow:hidden}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 18%,transparent 45%,rgba(0,0,0,.75) 100%);pointer-events:none}
-.back{position:absolute;top:14px;left:12px;z-index:3;width:36px;height:36px;display:grid;place-items:center;color:#fff;text-decoration:none}
-.snd{position:absolute;top:14px;right:12px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer}
-.chat{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-.b{align-self:flex-start;max-width:86%;background:rgba(20,18,28,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:15px;line-height:1.7;opacity:0;transform:translateY(8px);transition:.4s}
-.b.me{align-self:flex-end;background:#a98be0;color:#160f24;border-radius:14px 14px 4px 14px}
-.b.on{opacity:1;transform:none}
-form{display:flex;gap:8px;margin-top:6px;opacity:0;transition:.4s;pointer-events:none}
-form.on{opacity:1;pointer-events:auto}
-input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;outline:0}
-input:focus{border-color:#c4adf0}
-button.go{border:0;border-radius:12px;padding:0 18px;background:#c4adf0;color:#160f24;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-a.cta{display:block;text-align:center;margin-top:6px;padding:14px;border-radius:12px;background:#c4adf0;color:#160f24;font-weight:700;text-decoration:none;opacity:0;transition:.4s}
-a.cta.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 16%,transparent 35%,rgba(0,0,0,.82) 78%);pointer-events:none}
+.ib{position:absolute;top:14px;z-index:6;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.back{left:12px}.snd{right:12px}
 .land{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 20%,transparent 50%,rgba(0,0,0,.9) 88%);transition:opacity .5s}
 .land.off{opacity:0;pointer-events:none}
 .logo{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:26px}
 .ttl{text-align:center;font-weight:700;line-height:1.35;text-shadow:0 0 18px rgba(169,139,224,.8),0 2px 6px #000}
 .ttl small{display:block;font-size:26px;color:#e6dbff}
-.ttl b{display:block;font-size:40px;background:linear-gradient(180deg,#fff,#c4adf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl b{display:block;font-size:40px;background:linear-gradient(180deg,#fff,var(--lv));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:10px 0 16px;font-size:14px;color:#d8cdef}
-.start{width:100%;border:0;border-radius:12px;padding:15px;background:#7b5cf0;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.chat.wait .b,.chat.wait form{visibility:hidden}
-</style></head><body>
-<div class="app">
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;background:var(--ac);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{background:#3a3a44;color:#999}
+/* chat */
+.chat{position:absolute;left:0;right:0;bottom:0;top:30%;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+.log{overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:40px 0 8px;mask-image:linear-gradient(180deg,transparent 0,#000 50px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 50px);scrollbar-width:none}
+.log::-webkit-scrollbar{display:none}
+.b{align-self:flex-start;max-width:86%;background:rgba(20,18,28,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px 14px 14px 4px;padding:8px 13px;font-size:14.5px;line-height:1.75;animation:in .35s both}
+.b.me{align-self:flex-end;background:#3d7bf5;border-radius:14px 14px 4px 14px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.dots{align-self:flex-start;background:rgba(20,18,28,.74);border-radius:14px;padding:12px 14px;display:flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}
+.ctl{display:flex;flex-direction:column;gap:8px;padding-top:6px;animation:in .35s both}
+.ctl h4{font-size:17px;margin-bottom:2px}.ctl p.n{font-size:12.5px;color:#aaa}
+.row{display:flex;gap:8px}
+.opt{flex:1;border:1px solid rgba(255,255,255,.22);background:rgba(30,28,38,.72);color:#fff;border-radius:12px;padding:12px;font:inherit;font-size:15px;cursor:pointer}
+.opt.sel{background:rgba(196,173,240,.35);border-color:var(--lv)}
+.rad{display:flex;align-items:center;gap:10px;background:none;border:0;color:#ddd;font:inherit;font-size:14.5px;padding:7px 2px;cursor:pointer;text-align:left}
+.rad:before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid #888;flex:none}
+.inp{flex:1;min-width:0;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;outline:0}
+.inp:focus{border-color:var(--lv)}
+.inp.sm{flex:0 0 72px;text-align:center}
+textarea.inp{min-height:96px;resize:none;font-size:14px;line-height:1.7}
+.send{border:0;border-radius:12px;padding:0 16px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.send.go{background:var(--lv);color:#160f24}
+.wb{background:#eee;color:#111;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+/* rasi card */
+.rasi{align-self:flex-start;width:86%;background:rgba(14,12,20,.8);border:1px solid rgba(196,173,240,.3);border-radius:14px;padding:12px;animation:in .4s both}
+.rasi .hd{font-size:12px;color:#aaa;margin-bottom:8px}
+.rasi .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.rasi .c{border-radius:10px;padding:8px 4px;background:rgba(255,255,255,.06)}
+.rasi .c small{display:block;font-size:11px;color:#aaa}.rasi .c b{display:block;font-size:15px;margin-top:2px}
+/* loading */
+.ld{min-height:100dvh;display:flex;flex-direction:column;background:#121214}
+.bars{display:flex;gap:5px;padding:14px 16px}.bars i{flex:1;height:3px;border-radius:2px;background:#333;overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff;transition:width 2s linear}
+.ld .mid{flex:1;display:grid;place-items:center;padding:20px}
+.ld .cv{width:78%;max-height:58dvh;object-fit:cover;object-position:center 20%;border-radius:16px;box-shadow:0 10px 40px rgba(123,92,240,.35);display:none}
+.ld .sheet{background:#1e1e22;border-radius:22px 22px 0 0;padding:22px 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.ld .sheet p{font-size:16px;line-height:1.7;margin-bottom:16px}.ld .sheet em{font-style:normal;color:var(--lv);font-weight:700}
+/* teaser */
+.tz{background:#0d0c12;padding-bottom:90px}
+.sec{position:relative;padding:56px 22px;text-align:center;line-height:1.85}
+.sec h2{font-size:23px;line-height:1.6;margin-bottom:12px}.sec h3{font-size:19px;line-height:1.6}
+.sec p{color:#cfc8de;font-size:15px}
+.hi{color:var(--lv)}
+.pic{position:relative;min-height:88dvh;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.pic:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,18,.1) 30%,#0d0c12 92%)}
+.pic>*{position:relative;z-index:1}
+.card{background:#17151f;border:1px solid #2a2635;border-radius:16px;padding:16px;margin:14px 0;text-align:left}
+.card .t{font-size:13px;color:#aaa;margin-bottom:10px}
+.win{display:inline-block;margin:14px 0 4px;padding:10px 18px;border-radius:12px;background:rgba(123,92,240,.18);border:1px solid rgba(196,173,240,.4);font-weight:700;font-size:20px;color:#fff}
+.win small{display:block;font-size:12px;color:var(--lv);font-weight:400}
+.quote{display:inline-block;margin:16px 0;padding:10px 16px;border-radius:14px;background:#24212d;color:#ddd;font-size:14px}
+.noti{position:absolute;left:18px;right:18px;top:18%;z-index:2;background:rgba(245,245,250,.92);color:#111;border-radius:16px;padding:12px 14px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.noti small{color:#666;font-size:12px}.noti b{font-size:14px}
+.chap{text-align:left;margin-top:26px}
+.chap .k{text-align:center;color:var(--lv);font-size:13px;margin-bottom:6px}
+.chap .lead{text-align:center;color:#aaa;font-size:14px;margin-bottom:10px}
+.chap h4{text-align:center;font-size:20px;line-height:1.6;margin-bottom:14px}
+.chap .it{background:#17151f;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.chap .it b{display:block;font-size:15px;margin-bottom:6px}.chap .it li{font-size:13.5px;color:#bdb6cc;margin-left:16px;line-height:1.8}
+.price{background:#17151f;border:1px solid #3a3150;border-radius:16px;padding:18px;text-align:left;margin:10px 0}
+.price .r{display:flex;justify-content:space-between;font-size:14px;color:#bbb;padding:4px 0}.price .r.f{color:#fff;font-weight:700;font-size:17px;border-top:1px solid #2a2635;margin-top:6px;padding-top:10px}
+.price s{color:#777}.price .d{color:#ff7a9a}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0d0c12 30%);z-index:9}
+svg.ch{width:100%;height:auto;display:block}
+</style></head><body><div class="app">
+
+<!-- LANDING + CHAT -->
+<div class="view on" id="vStage"><div class="stage">
 <video id="v" src="intro.mp4" poster="poster.jpg" autoplay muted loop playsinline></video>
 <div class="shade"></div>
-<a class="back" href="/" style="z-index:5" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
-<button class="snd" id="snd" aria-label="Sound"><svg id="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
+<a class="ib back" href="/" id="backBtn" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<button class="ib snd" id="snd" aria-label="Sound"><svg id="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
 <div class="land" id="land"><img class="logo" src="/assets/reasey-logo.svg" alt="Reasey">
 <div class="ttl"><small>អ្នកគ្រូចន្ទា</small><b>ទាយការជួបគ្នាវិញ</b></div>
 <div class="sub">🌙 តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា?</div>
-<button class="start" id="start">▶ ឲ្យអ្នកគ្រូចន្ទាមើលការជួបគ្នាវិញឲ្យអ្នក</button></div>
-<div class="chat wait" id="chat">
-<div class="b">សួស្តី,<br>កម្រមានអ្នកណាដើរមកដល់ទីនេះណាស់</div>
-<div class="b">បែកពីគាត់ហើយ ពិបាកចិត្តខ្លាំងមែនទេ?<br>ទ្រាំឈឺចាប់តែម្នាក់ឯង ពិតជាហត់ណាស់ 🥺</div>
-<div class="b">ផឹកតែម្លិះមួយកែវសិនទេ? 🍵</div>
-<div class="b">ខ្ញុំគួរហៅអ្នកថាអ្វីដែរ?</div>
-<form id="f"><input id="n" placeholder="ខ្ញុំឈ្មោះ..." maxlength="20" autocomplete="off"><button class="go">ប្រាប់</button></form>
-</div>
+<button class="btn" id="start">▶ ឲ្យអ្នកគ្រូចន្ទាមើលការជួបគ្នាវិញឲ្យអ្នក</button></div>
+<div class="chat" id="chat" hidden><div class="log" id="log"></div><div id="ctl"></div></div>
+</div></div>
+
+<!-- LOADING -->
+<div class="view" id="vLoad"><div class="ld">
+<div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="mid"><div id="ldCard" style="width:100%"></div><img class="cv" id="ldCover" src="cover.webp" alt=""></div>
+<div class="sheet"><p id="ldTxt"></p><button class="btn" id="ldBtn" disabled>កំពុងវិភាគ...</button></div>
+</div></div>
+
+<!-- TEASER -->
+<div class="view" id="vTz"><div class="tz" id="tz"></div>
+<div class="sticky"><a class="btn" id="ctaSticky" href="#">មើលថ្ងៃជួបគ្នាវិញរបស់ខ្ញុំ</a></div></div>
+
 </div>
 <script>
-const v=document.getElementById('v'),chat=document.getElementById('chat'),f=document.getElementById('f');
-document.getElementById('snd').onclick=function(){v.muted=!v.muted;v.play();document.getElementById('ic').innerHTML=v.muted?'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/>'};
-const bs=[...chat.querySelectorAll('.b')];
-function runChat(){chat.classList.remove('wait');bs.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),500+i*1300));setTimeout(()=>f.classList.add('on'),500+bs.length*1300)}
-const land=document.getElementById('land');
-document.getElementById('start').onclick=()=>{land.classList.add('off');history.pushState(0,'','?step=input');runChat()};
-if(location.search.includes('step=input')){land.classList.add('off');runChat()}
-onpopstate=()=>location.reload();
-function add(html,cls,d){setTimeout(()=>{const e=document.createElement('div');e.className='b '+(cls||'');e.innerHTML=html;chat.appendChild(e);requestAnimationFrame(()=>e.classList.add('on'))},d)}
-f.onsubmit=e=>{e.preventDefault();const n=document.getElementById('n').value.trim();if(!n)return;
- const s=n.replace(/[<>&"]/g,'');f.remove();chat.querySelectorAll('.b').forEach((b,i,a)=>{if(i<a.length-1)b.style.display='none'});
- add(s,'me',0);
- add('រីករាយដែលបានស្គាល់ '+s+' 🌸',0,900);
- add('ឆ្មាខ្មៅរបស់ខ្ញុំបានឃើញអនុស្សាវរីយ៍របស់អ្នករួចហើយ…<br>តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា?',0,2200);
- setTimeout(()=>{const a=document.createElement('a');a.className='cta';a.href='/game.html';a.textContent='▶ ឲ្យអ្នកគ្រូចន្ទាមើលការជួបគ្នាវិញឲ្យអ្នក';chat.appendChild(a);requestAnimationFrame(()=>a.classList.add('on'))},3600)};
+/* ===== settings you can change ===== */
+const CFG={
+  cta:'https://myreasey.com/',           // where the pay / consult button goes
+  price:'$19.99', discount:'-$10.00', final:'$9.99', // price block (set your real prices)
+};
+/* ================================== */
+const $=s=>document.querySelector(s),v=$('#v');
+const ANI=['ជូត','ឆ្លូវ','ខាល','ថោះ','រោង','ម្សាញ់','មមី','មមែ','វក','រកា','ច','កុរ'];
+const ELE=['លោហៈ','លោហៈ','ទឹក','ទឹក','ឈើ','ឈើ','ភ្លើង','ភ្លើង','ដី','ដី'];
+const DAY=['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+const DCOL=['#ff6b5b','#f1c14b','#c58df0','#5fd08a','#ff9f43','#6fa8ff','#9aa0b5'];
+const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const KN=n=>String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);
+const esc=s=>String(s).replace(/[<>&"]/g,'');
+let A=JSON.parse(sessionStorage.getItem('chanda')||'{}');const save=()=>sessionStorage.setItem('chanda',JSON.stringify(A));
+function rasi(d){const [y,m,dd]=d;const dt=new Date(y,m-1,dd);return{ani:ANI[((y-4)%12+12)%12],ele:ELE[y%10],day:DAY[dt.getDay()],col:DCOL[dt.getDay()]}}
+function rasiCard(name,d,time){const r=rasi(d);return `<div class="hd">រាសីរបស់ ${esc(name)} · ${KN(d[2])} ${MON[d[1]-1]} ${KN(d[0])}${time?' · '+KN(time):' · មិនដឹងម៉ោង'}</div><div class="g"><div class="c"><small>ឆ្នាំ</small><b>${r.ani}</b></div><div class="c"><small>ធាតុ</small><b>${r.ele}</b></div><div class="c" style="box-shadow:inset 0 -3px 0 ${r.col}"><small>កើតថ្ងៃ</small><b>${r.day}</b></div></div>`}
+
+/* sound */
+$('#snd').onclick=()=>{v.muted=!v.muted;v.play();$('#ic').innerHTML=v.muted?'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/>'};
+/* video segments: 0-10s Chanda, 10-20s memories */
+let seg=[0,10];v.addEventListener('timeupdate',()=>{if(v.currentTime>=seg[1]-.05||v.currentTime<seg[0]-.5)v.currentTime=seg[0]});
+function scene(s){seg=s;if(v.currentTime<s[0]||v.currentTime>=s[1])v.currentTime=s[0]}
+
+/* ===== chat engine ===== */
+const log=$('#log'),ctl=$('#ctl');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function push(html,cls){const e=document.createElement('div');e.className=cls||'b';e.innerHTML=html;log.appendChild(e);log.scrollTop=1e6;return e}
+async function say(...lines){for(const l of lines){const d=push('<i></i><i></i><i></i>','dots');await wait(500+Math.min(l.length*18,900));d.remove();push(l);await wait(250)}}
+const me=t=>push(esc(t).replace(/\n/g,'<br>'),'b me');
+function ask(html,bind){return new Promise(res=>{ctl.innerHTML='<div class="ctl">'+html+'</div>';log.scrollTop=1e6;bind(ctl,v=>{ctl.innerHTML='';res(v)})})}
+const choice=(opts,title)=>ask((title?`<h4>${title}</h4>`:'')+'<div class="row">'+opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'</div>',(c,done)=>c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>done(opts[b.dataset.i])));
+const radio=opts=>ask(opts.map((o,i)=>`<button class="rad" data-i="${i}">${o}</button>`).join(''),(c,done)=>c.querySelectorAll('.rad').forEach(b=>b.onclick=()=>done(opts[b.dataset.i])));
+const text=(ph,btn,title)=>ask((title||'')+`<div class="row"><input class="inp" maxlength="20" placeholder="${ph}"><button class="send">${btn}</button></div>`,(c,done)=>{const i=c.querySelector('input'),b=c.querySelector('.send');i.oninput=()=>b.classList.toggle('go',!!i.value.trim());const go=()=>{if(i.value.trim())done(i.value.trim())};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()};i.focus()});
+const dateQ=title=>ask(`<h4>${title}</h4><input class="inp" inputmode="numeric" placeholder="ថ្ងៃ.ខែ.ឆ្នាំ  (ឧ. 01.01.2000)" maxlength="10"><div class="row" style="margin-top:4px"><button class="opt" disabled>បញ្ជាក់</button></div>`,(c,done)=>{const i=c.querySelector('input'),b=c.querySelector('.opt');
+ const parse=()=>{const d=i.value.replace(/\D/g,'');if(d.length!=8)return null;const dd=+d.slice(0,2),mm=+d.slice(2,4),yy=+d.slice(4);const t=new Date(yy,mm-1,dd);return(yy>1930&&yy<=new Date().getFullYear()&&t.getMonth()==mm-1&&t.getDate()==dd)?[yy,mm,dd]:null};
+ i.oninput=()=>{let d=i.value.replace(/\D/g,'').slice(0,8);i.value=d.length>4?d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4):d.length>2?d.slice(0,2)+'.'+d.slice(2):d;b.disabled=!parse();b.classList.toggle('sel',!b.disabled)};
+ b.onclick=()=>{const p=parse();if(p)done(p)};i.focus()});
+const timeQ=title=>ask(`<h4>${title}</h4><div class="row" style="align-items:center"><input class="inp sm" inputmode="numeric" maxlength="2" placeholder="13"> <b>:</b> <input class="inp sm" inputmode="numeric" maxlength="2" placeholder="30"></div><div class="row"><button class="opt" data-k="0">មិនដឹងម៉ោងកើតទេ..</button><button class="opt" data-k="1">ម៉ោងនេះត្រឹមត្រូវ</button></div>`,(c,done)=>{const [h,m]=c.querySelectorAll('input');c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k=='0')return done(null);const hh=+h.value,mm=+(m.value||0);if(h.value===''||hh>23||mm>59){h.focus();return}done(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))})});
+
+async function runChat(){
+ $('#chat').hidden=false;log.innerHTML='';A={};scene([0,10]);
+ await say('សួស្តី,<br>កម្រមានអ្នកណាដើរមកដល់ទីនេះណាស់','បែកពីគាត់ហើយ ពិបាកចិត្តខ្លាំងមែនទេ?<br>ទ្រាំឈឺចាប់តែម្នាក់ឯង ពិតជាហត់ណាស់ 🥺','ផឹកតែម្លិះមួយកែវសិនទេ? 🍵<br>ខ្ញុំគួរហៅអ្នកថាអ្វីដែរ?');
+ A.name=esc(await text('ខ្ញុំឈ្មោះ...','ប្រាប់','<h4>ខ្ញុំឈ្មោះ...</h4>'));me('ហៅខ្ញុំថា '+A.name+' ទៅ');
+ await say(A.name+'…','អឺ។<br>ខ្ញុំនឹងចាំឈ្មោះនេះ។','ខ្ញុំហៅបងដោយស្និទ្ធស្នាលបានទេ?');
+ A.me=await choice(['បងស្រី','បងប្រុស']);me(A.me);A.hon='បង';
+ await say('ហិហិ ល្អណាស់! 🐥','បង '+A.name+' ប្រាប់ថ្ងៃកំណើតបានទេ?','ខ្ញុំចង់ស្គាល់បងបន្ថែមទៀតបន្តិច');
+ A.d=await dateQ('ខ្ញុំកើតនៅ...');me(`ខ្ញុំកើតថ្ងៃទី ${KN(A.d[2])} ខែ${MON[A.d[1]-1]} ឆ្នាំ ${KN(A.d[0])}`);
+ await say('អរគុណបង ☺️','ចុះម៉ោងកើតវិញ បងដឹងទេ?');
+ A.t=await timeQ('ខ្ញុំកើតម៉ោង...');me(A.t?'ខ្ញុំកើតម៉ោង '+KN(A.t):'ខ្ញុំមិនដឹងម៉ោងកើតច្បាស់ទេ។');
+ const c1=push(rasiCard(A.name,A.d,A.t),'rasi');await wait(900);
+ await say('ល្អ ឥឡូវខ្ញុំអាចមើលរាសីបងបានហើយ','អ្វីដែលបងចង់ដឹង<br>ខ្ញុំនឹងបកស្រាយឲ្យអស់ ដោយមិនឲ្យស្តាយក្រោយ 🐥🧨','ឥឡូវដល់គាត់វិញ។<br>ខ្ញុំគួរហៅគាត់ថាអ្វី?');
+ const p=await ask('<h4>គាត់ជា...</h4><div class="row"><button class="opt" data-g="ប្រុស">ប្រុស</button><button class="opt" data-g="ស្រី">ស្រី</button></div><div class="row"><input class="inp" maxlength="20" placeholder="ឈ្មោះគាត់"><button class="send">ប្រាប់</button></div>',(c,done)=>{let g='';const i=c.querySelector('input'),s=c.querySelector('.send');const chk=()=>s.classList.toggle('go',!!(g&&i.value.trim()));c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;c.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('sel',x==b));chk()});i.oninput=chk;s.onclick=()=>{if(g&&i.value.trim())done([g,i.value.trim()])}});
+ A.pg=p[0];A.p=esc(p[1]);me('ហៅគាត់ថា '+A.p+' ទៅ\nគាត់ជា'+A.pg+'។');
+ await say('ប្រាប់ថ្ងៃកំណើតរបស់ '+A.p+' ផងណា');
+ A.pd=await dateQ('ថ្ងៃកំណើតរបស់ '+A.p+'...');me(`${A.p} កើតថ្ងៃទី ${KN(A.pd[2])} ខែ${MON[A.pd[1]-1]} ឆ្នាំ ${KN(A.pd[0])}`);
+ await say('អរគុណបង ☺️','ចុះម៉ោងកើតរបស់គាត់វិញ បងដឹងទេ?<br>មិនដឹងច្បាស់ក៏មិនអីដែរ។');
+ A.pt=await timeQ(A.p+' កើតម៉ោង...');me(A.pt?A.p+' កើតម៉ោង '+KN(A.pt):'ខ្ញុំមិនដឹងម៉ោងកើតរបស់គាត់ទេ។');
+ push(rasiCard(A.p,A.pd,A.pt),'rasi');await wait(900);
+ scene([10,20]);
+ await say('ឥឡូវខ្ញុំសួរពីទំនាក់ទំនងអ្នកទាំងពីរបន្តិច។<br>បើមិនស្រួលចិត្ត រំលងក៏បាន','មុនបែកគ្នា អ្នកទាំងពីរជាអ្វីនឹងគ្នា?');
+ A.rel=await radio(['កំពុងស្និទ្ធស្នាលគ្នា (មិនទាន់ជាសង្សារ)','ទំនាក់ទំនងមិនច្បាស់លាស់','សង្សារ','ប្តីប្រពន្ធ','មិនដឹង']);me(A.rel);
+ await say('🥺','កន្លងមក បងពិបាកចិត្តច្រើនហើយ','ហេតុអ្វីបានជាបង និង '+A.p+' ឃ្លាតឆ្ងាយពីគ្នា?');
+ A.why=await radio(['ចរិតខុសគ្នា និងឈ្លោះគ្នាញឹកញាប់','ចិត្តលែងស្រលាញ់ដូចមុន','ម្ខាងទៀតសុំបែកតែម្នាក់ឯង','ស្ថានភាពខាងក្រៅ (នៅឆ្ងាយ ការងារ ការសិក្សា)','ម្ខាងទៀតមានមនុស្សថ្មី']);me(A.why);
+ await say('នរណាជាអ្នកសុំបែកមុន?','ចាំថាបែកគ្នា ឬឃ្លាតគ្នាប្រហែលពេលណាទេ?');
+ const now=new Date();
+ const br=await ask(`<div class="row"><button class="opt" data-w="ខ្ញុំ">ខ្ញុំ</button><button class="opt" data-w="គាត់">គាត់</button></div><div class="row" style="align-items:center;gap:6px"><input class="inp sm" inputmode="numeric" maxlength="4" value="${now.getFullYear()}" style="flex-basis:90px"> ឆ្នាំ <input class="inp sm" inputmode="numeric" maxlength="2" value="${now.getMonth()+1}"> ខែ</div><button class="wb" disabled>បែកគ្នាប្រហែលពេលនេះ...</button>`,(c,done)=>{let w='';const [y,m]=c.querySelectorAll('input'),s=c.querySelector('.wb');c.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=b.dataset.w;c.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('sel',x==b));s.disabled=false});s.onclick=()=>{const mm=Math.min(12,Math.max(1,+m.value||1));done([w,+y.value||now.getFullYear(),mm])}});
+ A.who=br[0];A.bd=[br[1],br[2]];me((A.who=='ខ្ញុំ'?'ខ្ញុំ':'គាត់')+'ជាអ្នកសុំបែកមុន។\nប្រហែលខែ'+MON[br[2]-1]+' ឆ្នាំ '+KN(br[1]));
+ scene([0,10]);
+ await say('ឥឡូវនៅតែទាក់ទងគ្នាទេ?','ខ្ញុំនឹងប្រាប់យុទ្ធសាស្ត្រជួបគ្នាវិញ ឲ្យត្រូវនឹងស្ថានភាពបច្ចុប្បន្ន 🤫');
+ A.now=await radio(['គាត់ប្លុកខ្ញុំ','មិនបានទាក់ទងគ្នាទេ','ទាក់ទងគ្នាម្តងម្កាល','ទាក់ទងគ្នាញឹកញាប់']);me(A.now);
+ await say('ចុងក្រោយ មានរឿងអ្វីនៅជាប់ក្នុងចិត្ត<br>ដែលបងចង់ឲ្យខ្ញុំមើលជាពិសេសទេ?');
+ A.note=await ask('<h4>មូលហេតុបែកគ្នា ឬកង្វល់ (ស្រេចចិត្ត)</h4><p class="n">កង្វល់របស់បង មិនបង្ហាញឲ្យអ្នកដទៃឃើញទេ។</p><textarea class="inp" maxlength="500" placeholder="ឧ. ខ្ញុំនិងសង្សារស្រលាញ់គ្នា ៣ ឆ្នាំ ឈ្លោះគ្នាញឹកញាប់ ទីបំផុតគាត់សុំបែកមុន។ បែកគ្នាបាន ២ ខែហើយ ខ្ញុំនៅតែនឹកគាត់។ បើខ្ញុំទាក់ទងគាត់មុន តើអាចត្រូវគ្នាវិញទេ?"></textarea><button class="wb">ចិត្តខ្ញុំមានត្រឹមនេះ</button>',(c,done)=>{c.querySelector('.wb').onclick=()=>done(c.querySelector('textarea').value.trim())});
+ me(A.note||'ចិត្តខ្ញុំមានត្រឹមនេះ');
+ await say('រឿងពិបាកៗ ប្រាប់ខ្ញុំត្រង់ៗបែបនេះ<br>អរគុណបងណាស់ 🥹','ចាំខ្ញុំមើលរាសីអ្នកទាំងពីរបន្តិចណា…');
+ save();await wait(900);go('loading');
+}
+
+/* ===== loading ===== */
+async function runLoad(){
+ $('#ldCard').innerHTML=`<div class="rasi" style="width:100%;margin-bottom:10px">${rasiCard(A.name,A.d,A.t)}</div><div class="rasi" style="width:100%">${rasiCard(A.p,A.pd,A.pt)}</div>`;
+ $('#ldTxt').innerHTML=`កំពុងវិភាគរាសីរបស់ <em>${A.name}</em><br>និង <em>${A.p}</em>...`;
+ const bars=document.querySelectorAll('.bars b');
+ for(const b of bars){await wait(60);b.style.width='100%';await wait(2000)}
+ $('#ldCard').style.display='none';$('#ldCover').style.display='block';
+ $('#ldTxt').innerHTML='របាយការណ៍ទាយការជួបគ្នាវិញ<br>របស់អ្នកគ្រូចន្ទា រួចរាល់ហើយ!';
+ const b=$('#ldBtn');b.disabled=false;b.textContent='មើលលទ្ធផល';b.onclick=()=>go('teaser');
+}
+
+/* ===== teaser ===== */
+function seed(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const fmt=d=>`${KN(d.getDate())} ${MON[d.getMonth()]}`;
+function runTz(){
+ const n=A.name,p=A.p,h=seed(n+p+A.d+A.pd),now=new Date();
+ const a1=new Date(now);a1.setDate(a1.getDate()+12+h%20);const a2=new Date(a1);a2.setDate(a2.getDate()+20+h%7);
+ const n1=new Date(now);n1.setDate(n1.getDate()-(10+h%25));const n2=new Date(n1);n2.setDate(n2.getDate()+40+h%15);
+ const pr=rasi(A.pd),ele=['ឈើ','ទឹក','ភ្លើង','ដី','លោហៈ'][h%5],pron=A.pg=='ប្រុស'?'គាត់':'នាង';
+ const CH=[
+  ['សើចគ្នាច្រើនដង ប៉ុន្តែ<br>ប្រហែលមិនបានឃើញចិត្តគ្នាដូចគ្នាទេ។','ជំពូក ១','ការវិភាគ<br>ភាពស័ក្តិសមស៊ីជម្រៅ',[['មុខពិតរបស់គ្នាទៅវិញទៅមក',['ចរិត និងចិត្តរបស់បង តាមរាសី','ចរិត និងចិត្តរបស់ '+p+' តាមរាសី']],['បែកគ្នាហើយ ហេតុអ្វីនៅតែជាគាត់?',['ថាមពលទាក់ទាញរវាងអ្នកទាំងពីរ','របៀបជាប់ចិត្តរបស់គ្នា (ខ្វល់ខ្វាយ / គេចចេញ / លាយគ្នា)']]]],
+  ['មើលតែពាក្យចុងក្រោយ<br>នឹងមើលរំលងរឿងដែលសន្សំពីមុនមក។','ជំពូក ២','ហេតុអ្វីបានជា<br>យើងបែកគ្នា?',[['មូលហេតុដែលនិយាយចេញ ទល់នឹងមូលហេតុពិតដែលលាក់ ☠️',['រឿងដែលសន្សំមុនពាក្យ «យើងឈប់ទៅ»','ពេលដែលម្នាក់ៗតូចចិត្តខុសៗគ្នា']],['ហេតុអ្វីត្រូវចំពេលនោះ?',['លំហូររាសីនៅពេលបែកគ្នា','បញ្ហាចិត្ត ឬបញ្ហាស្ថានភាព មួយណាធំជាង']],['តើជាកំហុសរបស់ខ្ញុំទាំងអស់ឬ?',['ចំណុចដែលបងគួរពិចារណា និងចំណុចដែលមិនបាច់លីតែម្នាក់ឯង']]]],
+  ['ការនឹករលឹក និងការត្រឡប់មកវិញ<br>អាចខុសគ្នា។','ជំពូក ៣','តើគាត់នៅមាន<br>ចិត្តដែរឬទេ?',[['ក្នុងចិត្ត '+p+' បងនៅសល់យ៉ាងណា?',['រូបភាពដំបូង និងចុងក្រោយរបស់បង ក្នុងភ្នែកគាត់','ចិត្តដែលគាត់មិនហ៊ាននិយាយ']],['ចិត្តពិតរបស់ '+p,['ក្នុងរាសីគាត់ នៅមានថាមពលដែលតំណាងឲ្យបងទេ?','ពេលអារម្មណ៍ត្រឡប់ ដែលគាត់ប្រញាប់ជាងបង','មូលហេតុពិតដែលគាត់មិនទាក់ទងមក 🔒']],['តើគាត់មានមនុស្សថ្មីហើយឬនៅ?',['ពេលដែលមនុស្សថ្មីចូលមកក្នុងជីវិតគាត់','ករណីដែលគាត់មានអ្នកថ្មីរួចហើយ']]]],
+  ['មុននឹងមើលថាពេលណា<br>មកមើលថាឥឡូវយើងឈរនៅត្រង់ណាសិន។','ជំពូក ៤','តើអាចជួប<br>គ្នាវិញបានទេ?',[['ឱកាសជួបគ្នាវិញ ដោយស្មោះត្រង់',['នៅសល់ឱកាសចាប់ផ្តើមថ្មីប៉ុន្មាន','អ្វីភ្ជាប់អ្នកទាំងពីរ និងអ្វីនៅរារាំង','គាត់នឹងទាក់ទងមកមុន ឬបងត្រូវចាប់ផ្តើម']],['ពេលមាសនៃការជួបគ្នាវិញ',['ពេលដែលពេលវេលារបស់អ្នកទាំងពីរខិតជិតគ្នាម្តងទៀត','ពេលគួរពិចារណាទាក់ទង និងពេលដែលអាចជួបគ្នាវិញពិតៗ']],['បើបានទាក់ទងទៅហើយ?',['ប្រតិកម្មរបស់គាត់ ប្រាប់អ្វីខ្លះ','បើផុតពេលហើយ គាត់នៅតែមិនទាក់ទងមក']]]],
+  ['មិនប្រាប់តែថ្ងៃ<br>ហើយទុកឲ្យបងរង់ចាំម្នាក់ឯងទេ។','ជំពូក ៥','បើចង់ចូលទៅជិតម្តងទៀត<br>ត្រូវធ្វើយ៉ាងណា?',[['មុននឹងទាក់ទង ត្រូវរៀបចំអ្វីខ្លះ',['ទង្វើរបស់បង ដែលមិនគួរធ្វើម្តងទៀត','សារដែលចង់ផ្ញើ ជាការសួរសុខទុក្ខ ការសុំទោស ឬការសុំត្រូវគ្នាវិញ?']],['មគ្គុទ្ទេសក៍តាមស្ថានភាព',['បើគាត់ជាអ្នកសុំបែក ត្រូវបើកពាក្យដំបូងយ៉ាងណា','បើបងជាអ្នកធ្វើឲ្យគាត់ឈឺចាប់ ត្រូវសុំទោសពីអ្វីមុន']],['ពីពេលគាត់តបមក ដល់ពេលជួបគ្នាវិញ',['តបវែង តបខ្លី ឬមិនតប ត្រូវឆ្លើយយ៉ាងណា','ពេលណាគួរនិយាយពីការត្រូវគ្នាវិញ']]]],
+  ['ក្រៅពីថ្ងៃជួបគ្នាវិញ<br>មកគិតពីថ្ងៃបន្ទាប់ៗទៀតជាមួយគ្នា។','ជំពូក ៦','ជួបគ្នាវិញហើយ<br>តើអាចនៅជាមួយគ្នាយូរទេ?',[['កុំឲ្យបែកគ្នាដោយមូលហេតុដដែល',['ការរំពឹង និងការសន្យា ដែលត្រូវបញ្ជាក់គ្នា','រឿងដែលសុំទោសហើយចប់ និងរឿងដែលត្រូវផ្លាស់ប្តូរពិតៗ']],['ពេលការឈ្លោះដដែលៗចាប់ផ្តើម',['សញ្ញាមុនការឈ្លោះកើតឡើងម្តងទៀត','ពាក្យដែលជួយបញ្ឈប់ និងនិយាយគ្នាឡើងវិញ']],['ក្លាយជាគូស្នេហ៍ម្តងទៀត និងនៅជាមួយគ្នាយូរ',['ចម្ងាយដែលល្អសម្រាប់អ្នកទាំងពីរ','បើគិតដល់ការរៀបការ អ្វីដែលត្រូវឯកភាពមុន']]]],
+  ['ទីបញ្ចប់ជាមួយគាត់<br>មិនមែនជាទីបញ្ចប់នៃរឿងរបស់បងទេ។','ជំពូក ៧','រង់ចាំ ឬដោះលែង<br>ឥឡូវជាជម្រើសរបស់បង',[['តើខ្ញុំគួររង់ចាំដល់ពេលណា',['ពេលដែលនៅមានហេតុផលរង់ចាំ និងពេលដែលត្រូវឈប់ពិចារណា','ដែនកំណត់នៃការរង់ចាំ ដោយរក្សាជីវិតប្រចាំថ្ងៃរបស់បង']],['ដោះលែង មិនមែនមានន័យថាស្នេហានោះខុសទេ',['ចម្លើយដែលបងនៅចង់បានពីគាត់','អ្វីដែលបងរៀនពីស្នេហានេះ']],['ស្នេហាបន្ទាប់ នឹងមកក្នុងរូបភាពបែបណា',['ពេលវេលា និងចរិតរបស់និស្ស័យបន្ទាប់','មនុស្សដែលបងទាក់ទាញ និងមនុស្សដែលបងស្រលាញ់បានដោយសុខស្រួល']]]]
+ ];
+ const chap=CH.map(c=>`<div class="chap"><p class="lead">${c[0]}</p><div class="k">✦ ${c[1]}</div><h4>${c[2]}</h4>${c[3].map((it,i)=>`<div class="it"><b>${KN(i+1)}. ${it[0]}</b><ul>${it[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
+ $('#tz').innerHTML=`
+ <section class="pic" style="background-image:url(img/B1.webp)"><div class="sec"><h2>${n}...<br>ខ្ញុំរំពឹងទុកហើយ</h2><p>ប៉ុន្តែនិស្ស័យជាមួយ <span class="hi">${p}</span><br>មិនមែនជានិស្ស័យធម្មតា<br>ដែលបញ្ចប់ងាយៗនោះទេ..</p></div></section>
+ <section class="sec"><h3>ជាវាសនាដែល<br>ចងជាប់គ្នាយ៉ាងតឹង</h3><p style="margin-top:14px">គួរឲ្យស្តាយ មូលហេតុដែល ${n}<br>មិនអាចបំភ្លេចគាត់បាន<br>មានសរសេរក្នុងរាសីផងដែរ</p>
+  <div class="card"><div class="t">រាសីរបស់ ${n}</div><div class="rasi" style="width:100%;background:none;border:0;padding:0">${rasiCard(n,A.d,A.t)}</div></div>
+  <div class="card"><div class="t">រាសីរបស់ ${p}</div><div class="rasi" style="width:100%;background:none;border:0;padding:0">${rasiCard(p,A.pd,A.pt)}</div></div></section>
+ <section class="pic" style="background-image:url(img/B2.webp)"><div class="sec"><p class="hi" style="font-size:13px">បច្ចុប្បន្ន ហេតុអ្វី ${n} នៅតែតាមអង្វរ</p><h2>ទោះ ${p} មើលទៅត្រជាក់<br>ក៏កុំទាន់អស់សង្ឃឹមពេក</h2><div class="quote">«គាត់ប្រហែលភ្លេចខ្ញុំបាត់ហើយ...»</div><h3>${p} មិនទាន់ភ្លេចបង<br>ទាំងស្រុងនៅឡើយទេ</h3></div></section>
+ <section class="sec"><p class="hi">ពេលអារម្មណ៍ត្រឡប់</p><div class="win">${fmt(a1)} ~ ${fmt(a2)}<small>ចិត្តរបស់ ${p} ងាកមករកបង</small></div>
+  <div class="card"><svg class="ch" viewBox="0 0 320 170"><line x1="30" y1="10" x2="30" y2="140" stroke="#444"/><line x1="30" y1="140" x2="310" y2="140" stroke="#444"/><rect x="180" y="10" width="70" height="130" fill="rgba(123,92,240,.15)"/><text x="215" y="26" fill="#c4adf0" font-size="11" text-anchor="middle">អារម្មណ៍ត្រឡប់</text><path d="M30 30 C110 40,170 90,310 120" stroke="#ff7a9a" stroke-width="2.5" fill="none"/><path d="M30 125 C120 120,170 90,310 30" stroke="#7fb2ff" stroke-width="2.5" fill="none"/><text x="34" y="158" fill="#888" font-size="10">ក្រោយបែកគ្នា</text><text x="306" y="158" fill="#888" font-size="10" text-anchor="end">ពេលវេលា →</text><circle cx="40" cy="160" r="0"/><text x="300" y="116" fill="#ff7a9a" font-size="10" text-anchor="end">ចិត្តបង</text><text x="300" y="46" fill="#7fb2ff" font-size="10" text-anchor="end">ចិត្ត ${p}</text></svg></div>
+  <h3 style="margin-top:22px">ចាប់ពីពេលនោះ មិនមែនបងទេ<br>គឺ ${p} ទៅវិញ<br>ដែលចាប់ផ្តើមងាកមើលក្រោយ</h3>
+  <h3 style="margin-top:30px">ប៉ុន្តែ បើខកខានពេលមាសនេះ<br>ការជួបគ្នាវិញអាចពិបាករហូត</h3>
+  <p style="margin-top:12px">ក្នុងរយៈពេលនេះ ថាមពលធាតុ<span class="hi">${ele}</span> ចូលក្នុងចិត្ត ${p}<br>ធ្វើឲ្យ${pron}នឹកអាល័យនិស្ស័យចាស់។<br>បើទុកឲ្យកន្លងផុត ឱកាសបន្ទាប់<br>មកដល់ ៣ ខែក្រោយទៀត។</p></section>
+ <section class="pic" style="background-image:url(img/B5.webp)"><div class="noti"><small>${p} · ១ នាទីមុន</small><br><b>ធ្វើអីហ្នឹង? គ្រាន់តែនឹកឃើញអ្នក</b></div><div class="sec"><h2>ពេលវេលា<br>មិនសល់ច្រើនទេ</h2><p>ក្នុងពេលវេលារបស់គាត់<br>មិនមែនមានតែបងម្នាក់ទេ</p></div></section>
+ <section class="sec"><h3>គាត់អាចស៊ាំនឹង<br>ការរស់នៅម្នាក់ឯង</h3><h3 style="margin-top:10px">ឬមានមនុស្សថ្មី<br>ចូលមកក្នុងជីវិត..</h3>
+  <p class="hi" style="margin-top:24px">ពេលដែលមនុស្សថ្មីចូលមកក្នុងជីវិត ${p}</p><div class="win">${fmt(n1)} ~ ${fmt(n2)}</div>
+  <h3 style="margin-top:30px">ឱកាសជួបគ្នាវិញ<br>មិនបើកចំហរហូតទេ</h3></section>
+ <section class="pic" style="background-image:url(img/B3.webp)"><div class="sec"><h2>ដូច្នេះ ធ្វើយ៉ាងណា<br>ទើបជួបគ្នាវិញបាន?</h2><p>ទីបំផុត នោះហើយជាអ្វីដែលបងចង់ដឹង<br><br>ត្រូវរង់ចាំដល់ពេលណា។<br>ទាក់ទងគាត់មុនបានទេ។<br>បើគាត់ទាក់ទងមក ត្រូវឆ្លើយយ៉ាងណា។<br><br>បើមានមនុស្សថ្មីចូលមក<br>តើពេលណា?</p></div></section>
+ <section class="sec"><h3>ខ្ញុំមិនប្រាប់តែថ្ងៃ<br>ហើយទុកឲ្យបងរង់ចាំម្នាក់ឯងទេ។</h3><p style="margin-top:14px"><b class="hi">៧ ជំពូក ២០ ចំណុច</b><br>រៀបចំពីរឿងរបស់ ${n}<br>និង ${p} ទាំងស្រុង</p>
+  <p class="hi" style="margin:26px 0 8px;font-size:14px">វិធីជួបគ្នាវិញសម្រាប់ ${n}</p>
+  <div class="price"><div class="r"><span>ការទាយជួបគ្នាវិញ របស់អ្នកគ្រូចន្ទា</span><s>${CFG.price}</s></div><div class="r"><span>បញ្ចុះតម្លៃ</span><span class="d">${CFG.discount}</span></div><div class="r f"><span>តម្លៃចុងក្រោយ</span><span>${CFG.final}</span></div></div>
+  <a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a>
+  ${chap}</section>
+ <section class="pic" style="background-image:url(img/C4.webp)"><div class="sec"><h2>មកណា<br>${n} 🐱</h2><p>ខ្ញុំរង់ចាំ :)</p></div></section>
+ <section class="sec" style="padding-top:10px"><a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a><a href="/" style="display:block;margin-top:16px;color:#999;font-size:14px">ត្រឡប់ទៅទំព័រដើម</a></section>`;
+ document.querySelectorAll('.cta,#ctaSticky').forEach(a=>a.href=CFG.cta);
+ scrollTo(0,0);
+}
+
+/* ===== router (?step=input | loading | teaser) ===== */
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==id))}
+function go(step){history.pushState(0,'','?step='+step);route()}
+let chatStarted=false;
+function route(){
+ const st=new URLSearchParams(location.search).get('step');
+ const ready=A.name&&A.p&&A.d&&A.pd;
+ if(st=='teaser'&&ready){show('vTz');v.pause();runTz()}
+ else if(st=='loading'&&ready){show('vLoad');v.pause();runLoad()}
+ else if(st=='input'){show('vStage');v.play().catch(()=>{});$('#land').classList.add('off');if(!chatStarted){chatStarted=true;runChat()}}
+ else{show('vStage');$('#land').classList.remove('off');$('#chat').hidden=true;v.play().catch(()=>{})}
+}
+$('#start').onclick=()=>go('input');
+onpopstate=()=>{chatStarted=false;route()};
+route();
 </script>
 </body></html>
