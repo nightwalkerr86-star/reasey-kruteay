@@ -210,6 +210,7 @@ async function runLoad(){
 function seed(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const fmt=d=>`${KN(d.getDate())} ${MON[d.getMonth()]}`;
 function runTz(){
+ localStorage.setItem('chandaDone','1');
  const n=A.name,p=A.p,h=seed(n+p+A.d+A.pd),now=new Date();
  const a1=new Date(now);a1.setDate(a1.getDate()+12+h%20);const a2=new Date(a1);a2.setDate(a2.getDate()+20+h%7);
  const n1=new Date(now);n1.setDate(n1.getDate()-(10+h%25));const n2=new Date(n1);n2.setDate(n2.getDate()+40+h%15);
@@ -246,7 +247,7 @@ function runTz(){
   <a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a>
   ${chap}</section>
  <section class="pic" style="background-image:url(img/C4.webp)"><div class="sec"><h2>មកណា<br>${n} 🐱</h2><p>ខ្ញុំរង់ចាំ :)</p></div></section>
- <section class="sec" style="padding-top:10px"><a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a><a href="/" style="display:block;margin-top:16px;color:#999;font-size:14px">ត្រឡប់ទៅទំព័រដើម</a></section>`;
+ <section class="sec" style="padding-top:10px"><a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a><a href="https://myreasey.com/" style="display:block;margin-top:16px;color:#999;font-size:14px">ត្រឡប់ទៅទំព័រដើម Reasey</a></section>`;
  document.querySelectorAll('.cta,#ctaSticky').forEach(a=>a.href=CFG.cta);
  scrollTo(0,0);
 }
@@ -265,6 +266,6 @@ function route(){
 }
 $('#start').onclick=()=>go('input');
 onpopstate=()=>{chatStarted=false;route()};
-route();
+if(localStorage.getItem('chandaDone')&&!location.search){location.replace('https://myreasey.com/')}else route();
 </script>
 </body></html>
