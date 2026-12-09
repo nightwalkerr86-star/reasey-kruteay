@@ -137,8 +137,8 @@ function rasiCard(name,d,time){const r=rasi(d);return `<div class="hd">រាស
 
 /* sound */
 $('#snd').onclick=()=>{v.muted=!v.muted;v.play();$('#ic').innerHTML=v.muted?'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/>'};
-/* video segments: 0-7s Chanda, 7-17s memories */
-let seg=[0,17];v.addEventListener('timeupdate',()=>{if(v.currentTime>=seg[1]-.05||v.currentTime<seg[0]-.5)v.currentTime=seg[0]});
+/* video segments: 0-6.2s Chanda, 6.2-16.2s memories */
+let seg=[0,16.2];v.addEventListener('timeupdate',()=>{if(v.currentTime>=seg[1]-.05||v.currentTime<seg[0]-.5)v.currentTime=seg[0]});
 function scene(s){seg=s;if(v.currentTime<s[0]||v.currentTime>=s[1])v.currentTime=s[0]}
 
 /* ===== chat engine ===== */
@@ -158,7 +158,7 @@ const dateQ=title=>ask(`<h4>${title}</h4><input class="inp" inputmode="numeric" 
 const timeQ=title=>ask(`<h4>${title}</h4><div class="row" style="align-items:center"><input class="inp sm" inputmode="numeric" maxlength="2" placeholder="13"> <b>:</b> <input class="inp sm" inputmode="numeric" maxlength="2" placeholder="30"></div><div class="row"><button class="opt" data-k="0">មិនដឹងម៉ោងកើតទេ..</button><button class="opt" data-k="1">ម៉ោងនេះត្រឹមត្រូវ</button></div>`,(c,done)=>{const [h,m]=c.querySelectorAll('input');c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k=='0')return done(null);const hh=+h.value,mm=+(m.value||0);if(h.value===''||hh>23||mm>59){h.focus();return}done(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))})});
 
 async function runChat(){
- $('#chat').hidden=false;log.innerHTML='';A={};scene([0,7]);
+ $('#chat').hidden=false;log.innerHTML='';A={};scene([0,6.2]);
  await say('សួស្តី,<br>កម្រមានអ្នកណាដើរមកដល់ទីនេះណាស់','បែកពីគាត់ហើយ ពិបាកចិត្តខ្លាំងមែនទេ?<br>ទ្រាំឈឺចាប់តែម្នាក់ឯង ពិតជាហត់ណាស់ 🥺','ផឹកតែម្លិះមួយកែវសិនទេ? 🍵<br>ខ្ញុំគួរហៅអ្នកថាអ្វីដែរ?');
  A.name=esc(await text('ខ្ញុំឈ្មោះ...','ប្រាប់','<h4>ខ្ញុំឈ្មោះ...</h4>'));me('ហៅខ្ញុំថា '+A.name+' ទៅ');
  await say(A.name+'…','អឺ។<br>ខ្ញុំនឹងចាំឈ្មោះនេះ។','ខ្ញុំហៅបងដោយស្និទ្ធស្នាលបានទេ?');
@@ -176,7 +176,7 @@ async function runChat(){
  await say('អរគុណបង ☺️','ចុះម៉ោងកើតរបស់គាត់វិញ បងដឹងទេ?<br>មិនដឹងច្បាស់ក៏មិនអីដែរ។');
  A.pt=await timeQ(A.p+' កើតម៉ោង...');me(A.pt?A.p+' កើតម៉ោង '+KN(A.pt):'ខ្ញុំមិនដឹងម៉ោងកើតរបស់គាត់ទេ។');
  push(rasiCard(A.p,A.pd,A.pt),'rasi');await wait(900);
- scene([7,17]);
+ scene([6.2,16.2]);
  await say('ឥឡូវខ្ញុំសួរពីទំនាក់ទំនងអ្នកទាំងពីរបន្តិច។<br>បើមិនស្រួលចិត្ត រំលងក៏បាន','មុនបែកគ្នា អ្នកទាំងពីរជាអ្វីនឹងគ្នា?');
  A.rel=await radio(['កំពុងស្និទ្ធស្នាលគ្នា (មិនទាន់ជាសង្សារ)','ទំនាក់ទំនងមិនច្បាស់លាស់','សង្សារ','ប្តីប្រពន្ធ','មិនដឹង']);me(A.rel);
  await say('🥺','កន្លងមក បងពិបាកចិត្តច្រើនហើយ','ហេតុអ្វីបានជាបង និង '+A.p+' ឃ្លាតឆ្ងាយពីគ្នា?');
@@ -185,7 +185,7 @@ async function runChat(){
  const now=new Date();
  const br=await ask(`<div class="row"><button class="opt" data-w="ខ្ញុំ">ខ្ញុំ</button><button class="opt" data-w="គាត់">គាត់</button></div><div class="row" style="align-items:center;gap:6px"><input class="inp sm" inputmode="numeric" maxlength="4" value="${now.getFullYear()}" style="flex-basis:90px"> ឆ្នាំ <input class="inp sm" inputmode="numeric" maxlength="2" value="${now.getMonth()+1}"> ខែ</div><button class="wb" disabled>បែកគ្នាប្រហែលពេលនេះ...</button>`,(c,done)=>{let w='';const [y,m]=c.querySelectorAll('input'),s=c.querySelector('.wb');c.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=b.dataset.w;c.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('sel',x==b));s.disabled=false});s.onclick=()=>{const mm=Math.min(12,Math.max(1,+m.value||1));done([w,+y.value||now.getFullYear(),mm])}});
  A.who=br[0];A.bd=[br[1],br[2]];me((A.who=='ខ្ញុំ'?'ខ្ញុំ':'គាត់')+'ជាអ្នកសុំបែកមុន។\nប្រហែលខែ'+MON[br[2]-1]+' ឆ្នាំ '+KN(br[1]));
- scene([0,7]);
+ scene([0,6.2]);
  await say('ឥឡូវនៅតែទាក់ទងគ្នាទេ?','ខ្ញុំនឹងប្រាប់យុទ្ធសាស្ត្រជួបគ្នាវិញ ឲ្យត្រូវនឹងស្ថានភាពបច្ចុប្បន្ន 🤫');
  A.now=await radio(['គាត់ប្លុកខ្ញុំ','មិនបានទាក់ទងគ្នាទេ','ទាក់ទងគ្នាម្តងម្កាល','ទាក់ទងគ្នាញឹកញាប់']);me(A.now);
  await say('ចុងក្រោយ មានរឿងអ្វីនៅជាប់ក្នុងចិត្ត<br>ដែលបងចង់ឲ្យខ្ញុំមើលជាពិសេសទេ?');
