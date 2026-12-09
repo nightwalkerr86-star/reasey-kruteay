@@ -203,7 +203,7 @@ async function runLoad(){
  for(const b of bars){await wait(60);b.style.width='100%';await wait(2000)}
  $('#ldCard').style.display='none';$('#ldCover').style.display='block';
  $('#ldTxt').innerHTML='របាយការណ៍ទាយការជួបគ្នាវិញ<br>របស់អ្នកគ្រូចន្ទា រួចរាល់ហើយ!';
- const b=$('#ldBtn');b.disabled=false;b.textContent='មើលលទ្ធផល';b.onclick=()=>go('teaser');
+ const b=$('#ldBtn');b.disabled=false;b.textContent='មើលលទ្ធផល';b.onclick=()=>{location.href=CFG.cta};
 }
 
 /* ===== teaser ===== */
@@ -266,6 +266,6 @@ function route(){
 }
 $('#start').onclick=()=>go('input');
 onpopstate=()=>{chatStarted=false;route()};
-if(localStorage.getItem('chandaDone')&&!location.search){location.replace('https://myreasey.com/')}else route();
+route();
 </script>
 </body></html>
