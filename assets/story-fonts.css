@@ -1,0 +1,27 @@
+/* One font pair per story. Titles, questions and buttons are playful; small text stays easy to read.
+   reunion = a handwritten love letter; chanda = curly and playful, like her cat's tail. game.html keeps its own sacred style. */
+html[data-story=reunion]{--play:Freehand,B}
+html[data-story=chanda]{--play:Moulpali,Bt}
+html[data-story=reunion][lang^=zh]{--play:"Long Cang","LXGW WenKai TC",cursive}
+html[data-story=chanda][lang^=zh]{--play:"ZCOOL KuaiLe","LXGW WenKai TC",sans-serif}
+html[data-story][lang^=zh],html[data-story][lang^=zh] body{font-family:"LXGW WenKai TC","PingFang SC","Noto Sans SC",sans-serif}
+/* story 2: scroll story + form */
+html[data-story=reunion] :is(.big,.mid,.box,.cta,h1,header b,.card b){font-family:var(--play);font-weight:400}
+html[data-story=reunion] .mid .b{font-family:inherit;color:#ffd9a0}
+html[data-story=reunion][lang=km] .big{font-size:40px;line-height:1.55}
+html[data-story=reunion][lang=km] h1{font-size:30px}
+html[data-story=reunion][lang=km] header b{font-size:20px}
+html[data-story=reunion][lang^=zh] :is(.big){font-size:44px;line-height:1.4}
+html[data-story=reunion][lang^=zh] :is(.mid,.cta,.box){font-size:28px}
+html[data-story=reunion][lang^=zh] .sticky .cta{font-size:25px}
+html[data-story=reunion][lang^=zh] h1{font-size:34px;line-height:1.45}
+html[data-story=reunion][lang^=zh] header b{font-size:24px}
+/* story 3: Chanda */
+html[data-story=chanda] :is(.ttl small,.ttl b,.btn,.ctl h4){font-family:var(--play);font-weight:400}
+html[data-story=chanda] #ldTxt{font-family:var(--play);font-weight:400}
+html[data-story=chanda] #ldTxt em{font-weight:400}
+html[data-story=chanda][lang=km] .view .btn{font-family:Bt,sans-serif;font-weight:700}
+html[data-story=chanda][lang=km] .ctl h4{line-height:1.9}
+html[data-story=chanda][lang=km] .ttl{line-height:1.8;margin:0 -10px}
+html[data-story=chanda][lang=km] .ttl b{font-size:min(31px,8.2vw);white-space:nowrap}
+html[data-story=chanda][lang=km] .ttl small{font-size:30px}

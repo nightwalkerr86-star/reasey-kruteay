@@ -4,6 +4,9 @@ const L=(km,zh)=>LANG==='zh'?zh:km;
 /* myreasey.com remembers its own last language, so always tell it which one to open */
 const REASEY='https://myreasey.com/?lang='+LANG;
 document.documentElement.lang=L('km','zh-Hans');
+/* story fonts: <script src="/assets/lang.js" data-story="reunion|chanda"> loads only the pair this language needs */
+{const st=document.currentScript.dataset.story,F={reunion:L('Freehand','Long+Cang&family=LXGW+WenKai+TC'),chanda:L('Moulpali','ZCOOL+KuaiLe&family=LXGW+WenKai+TC')}[st];
+if(F){document.documentElement.dataset.story=st;document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+F+'&display=swap"><link rel="stylesheet" href="/assets/story-fonts.css?v=2">')}}
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('a[href^="https://myreasey.com"]').forEach(a=>a.href=REASEY);
   if(LANG==='zh'){
