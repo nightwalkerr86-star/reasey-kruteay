@@ -1,0 +1,126 @@
+<!doctype html><html lang="km" data-zh-title="复合占卜 | Reasey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ទាយការជួបគ្នាវិញ | Reasey</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:B;src:url(/assets/fonts/Battambang-Bold.ttf);font-display:swap}
+@font-face{font-family:R;src:url(/assets/fonts/Battambang-Regular.ttf);font-display:swap}
+*{margin:0;box-sizing:border-box}html{background:#0b0a0e}
+body{max-width:480px;min-height:100dvh;margin:auto;color:#fff;font-family:R,"PingFang SC","Noto Sans SC",sans-serif;position:relative;overflow-x:hidden;background:radial-gradient(120% 42% at 50% 0,#2b1c45 0,transparent 70%),radial-gradient(90% 38% at 50% 100%,#15344a 0,transparent 75%),#0f0e13}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid #9db4ff;outline-offset:2px}
+header{display:flex;align-items:center;height:56px;padding:0 8px}
+header button{width:44px;height:44px;display:grid;place-items:center}
+header b{flex:1;text-align:center;margin-right:44px;font-family:B,"PingFang SC",sans-serif;font-size:16px}
+.prog{height:3px;margin:0 20px;border-radius:3px;background:#ffffff1a;overflow:hidden}.prog i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7d8cff,#b9c6ff);transition:width .4s}
+main{padding:28px 20px calc(70px + env(safe-area-inset-bottom));animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+small.k{display:block;font-size:14px;color:#a9a6b8;line-height:1.7}
+h1{font-family:B,"PingFang SC","Noto Sans SC",sans-serif;font-size:25px;line-height:1.6;margin:4px 0 22px;text-wrap:balance}
+.list{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.two{display:flex;gap:12px}.two>*{flex:1}
+.pill{min-height:54px;padding:11px 22px;border-radius:30px;background:#25242c;border:1.5px solid #3c3a47;font-size:16px;line-height:1.6;text-align:left;transition:.2s}
+.two .pill{text-align:center}
+.pill.on{background:#f1f1f6;color:#14131a;border-color:#f1f1f6}
+.next{display:block;width:100%;min-height:56px;margin-top:24px;border-radius:18px;background:linear-gradient(#b9c6ff,#7d8cff);color:#10143a;font-family:B,"PingFang SC",sans-serif;font-size:17px;transition:.2s}
+[hidden]{display:none!important}
+.next:disabled{background:#37363f;color:#8b8996;cursor:default}
+.f{padding:13px 0;animation:in .4s}.f>label,.f>span{display:block;font-size:13px;color:#a9a6b8;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:8px}
+input,textarea{width:100%;min-width:0;background:#1b1a21;border:1.5px solid #34323e;border-radius:14px;padding:11px 14px;font-size:17px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:#77748a}
+input:focus,textarea:focus{outline:0;border-color:#7d8cff}
+.num{text-align:center;padding:11px 6px}
+.chip{flex:none;min-height:48px;padding:8px 16px;border-radius:26px;background:#25242c;border:1.5px solid #3c3a47;font-size:14px;white-space:nowrap}.chip.on{background:#f1f1f6;color:#14131a}
+.err{color:#ff9db0;font-size:13px;line-height:1.7;min-height:22px;margin-top:4px}
+.hint{margin-top:16px;padding:12px 14px;border:1px solid #3c3a47;border-radius:12px;font-size:14px;line-height:1.8;color:#bdb9cc}
+textarea{height:170px;resize:none}
+.card{background:#1a1922;border:1px solid #35324a;border-radius:18px;padding:18px 14px;margin-bottom:14px}
+.card b{font-family:B,"PingFang SC",sans-serif;font-size:19px}.card p{font-size:14px;color:#a9a6b8;line-height:1.8;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g div{padding:14px 4px;border-radius:12px;text-align:center;background:linear-gradient(#2c3f86,#1a2452)}.g div:nth-child(2){background:linear-gradient(#5a3a86,#33214f)}.g div:nth-child(3){background:linear-gradient(#236a78,#143d48)}
+.g small{display:block;font-size:12px;color:#ffffffb8}.g strong{font-family:B,"PingFang SC",sans-serif;font-weight:400;font-size:20px;line-height:1.7}
+.mid{min-height:60dvh;display:flex;flex-direction:column;justify-content:center}
+.bars{display:flex;gap:6px;margin:6px 0 22px}.bars i{flex:1;height:4px;border-radius:4px;background:#ffffff1f;overflow:hidden}.bars i:after{content:'';display:block;height:100%;width:0;background:#b9c6ff;border-radius:4px}.bars i.go:after{width:100%;transition:width 1.6s linear}
+@media(prefers-reduced-motion:reduce){main,.f{animation:none}}
+</style><script src="/assets/lang.js?v=2"></script></head><body>
+<header><button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b data-zh="复合占卜">ទាយការជួបគ្នាវិញ</b></header>
+<div class="prog"><i id="bar"></i></div>
+<div id="app"></div>
+<script>
+/* Answers stay in this browser tab only (sessionStorage); nothing is sent anywhere. */
+const KEY='reunionForm',app=document.getElementById('app');
+let A={me:{},you:{}};try{A=Object.assign(A,JSON.parse(sessionStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KD='០១២៣៤៥៦៧៨៩',num=s=>String(s).replace(/[០-៩]/g,d=>KD.indexOf(d)).replace(/\D/g,''),KN=n=>LANG==='zh'?String(n):String(n).replace(/\d/g,d=>KD[d]);
+const ANI=L('ជូត ឆ្លូវ ខាល ថោះ រោង ម្សាញ់ មមី មមែ វក រកា ច កុរ','鼠 牛 虎 兔 龙 蛇 马 羊 猴 鸡 狗 猪').split(' ');
+const ELE=L('លោហៈ លោហៈ ទឹក ទឹក ឈើ ឈើ ភ្លើង ភ្លើង ដី ដី','金 金 水 水 木 木 火 火 土 土').split(' ');
+const DAY=L('អាទិត្យ ច័ន្ទ អង្គារ ពុធ ព្រហស្បតិ៍ សុក្រ សៅរ៍','星期日 星期一 星期二 星期三 星期四 星期五 星期六').split(' ');
+const MON='មករា កុម្ភៈ មីនា មេសា ឧសភា មិថុនា កក្កដា សីហា កញ្ញា តុលា វិច្ឆិកា ធ្នូ'.split(' ');
+const DT=d=>L(`${KN(d[0])} ${MON[d[1]-1]} ${KN(d[2])}`,`${d[2]}年${d[1]}月${d[0]}日`);
+const WHY=[L('ស្និទ្ធស្នាលគ្នា តែមិនបានក្លាយជាសង្សារ','暧昧无果或告白失败'),L('ចរិតខុសគ្នា និងឈ្លោះគ្នាញឹកញាប់','性格不合，经常吵架'),L('ប្រច័ណ្ឌខ្លាំង ឬបញ្ហាមនុស្សទីបី','占有欲太强或异性问题'),L('គាត់បាត់ខ្លួន ឬសុំបែកភ្លាមៗ','对方突然消失或提分手'),L('គាត់ក្បត់ចិត្ត','对方出轨')];
+/* real calendar date, 1930..today; d=[day,month,year] */
+function okDate(d){const t=new Date(d[2],d[1]-1,d[0]);return d[2]>1930&&t.getMonth()===d[1]-1&&t.getDate()===d[0]&&t<=new Date()}
+/* animal year changes at Khmer New Year (14 April), same rule as game.html */
+function rasi(d){const y=d[1]<4||(d[1]===4&&d[0]<14)?d[2]-1:d[2];return[ANI[((y-4)%12+12)%12],ELE[y%10],DAY[new Date(d[2],d[1]-1,d[0]).getDay()]]}
+function card(p){const r=rasi(p.d);return `<div class="card"><b>${esc(p.n)}</b><p>${DT(p.d)} · ${p.t?KN(p.t):L('មិនដឹងម៉ោងកើត','时辰不详')} · ${p.g==='m'?L('ប្រុស','男'):L('ស្រី','女')}</p><div class="g"><div><small>${L('ឆ្នាំ','生肖')}</small><strong>${r[0]}</strong></div><div><small>${L('ធាតុ','五行')}</small><strong>${r[1]}</strong></div><div><small>${L('កើតថ្ងៃ','出生日')}</small><strong>${r[2]}</strong></div></div></div>`}
+const full=p=>!!(p.n&&p.g&&p.d&&p.t!==undefined);
+const NEXT=L('បន្ទាប់','下一步');
+const head=(k,h)=>`<small class="k">${k}</small><h1>${h}</h1>`;
+function page(html){app.innerHTML='<main>'+html+'</main>';scrollTo(0,0);return app.firstChild}
+
+/* one person: each new question appears on top, answers move down */
+function person(p,order,title){
+  const T={g:[L('ភេទ','性别'),title.g],d:[L('ថ្ងៃកំណើត','生日'),title.d],t:[L('ម៉ោងកើត','出生时间'),title.t],n:[L('ឈ្មោះ','名字'),title.n]};
+  const m=page(`<div id="hd"></div><div id="fs"></div><button class="next" id="nx" hidden>${NEXT}</button>`),fs=m.querySelector('#fs'),nx=m.querySelector('#nx');
+  const has=k=>k==='t'?p.t!==undefined:!!p[k];
+  const shown=new Set();
+  function refresh(focus){save();const k=order.find(k=>!has(k));
+    if(k&&!shown.has(k))add(k,focus);
+    m.querySelector('#hd').innerHTML=k?head(T[k][0],T[k][1]()):head(title.k,L('សូមពិនិត្យព័ត៌មានម្តងទៀត','请确认一下信息'));
+    nx.hidden=shown.size<order.length;nx.disabled=!full(p)}
+  function add(k,focus){shown.add(k);const f=document.createElement('div');f.className='f';fs.prepend(f);
+    if(k==='g'){f.innerHTML=`<div class="two"><button class="pill" data-g="m">${L('ប្រុស','男')}</button><button class="pill" data-g="f">${L('ស្រី','女')}</button></div>`;
+      const b=f.querySelectorAll('button'),pt=()=>b.forEach(x=>{x.classList.toggle('on',x.dataset.g===p.g);x.setAttribute('aria-pressed',x.dataset.g===p.g)});pt();b.forEach(x=>x.onclick=()=>{p.g=x.dataset.g;pt();refresh(true)})}
+    if(k==='d'){f.innerHTML=`<label for="d">${T.d[0]}</label><input id="d" inputmode="numeric" autocomplete="off" placeholder="${L('ថ្ងៃ.ខែ.ឆ្នាំ (ឧ. 31.01.2000)','日.月.年（例 31.01.2000）')}"><div class="err" role="alert"></div>`;
+      const i=f.querySelector('input'),e=f.querySelector('.err'),fm=d=>d.length>4?d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4):d.length>2?d.slice(0,2)+'.'+d.slice(2):d;
+      if(p.d)i.value=fm(String(p.d[0]).padStart(2,'0')+String(p.d[1]).padStart(2,'0')+p.d[2]);
+      i.oninput=()=>{const v=num(i.value).slice(0,8);i.value=fm(v);const d=[+v.slice(0,2),+v.slice(2,4),+v.slice(4)],ok=v.length===8&&okDate(d);e.textContent=v.length===8&&!ok?L('ថ្ងៃនេះមិនត្រឹមត្រូវទេ សូមពិនិត្យម្តងទៀត','日期不正确，请再检查一下'):'';if(ok)p.d=d;else delete p.d;refresh(ok)}}
+    if(k==='t'){f.innerHTML=`<span>${T.t[0]}</span><div class="row"><input class="num" inputmode="numeric" maxlength="2" placeholder="13" aria-label="${L('ម៉ោង','时')}"><b>:</b><input class="num" inputmode="numeric" maxlength="2" placeholder="30" aria-label="${L('នាទី','分')}"><button class="chip">${L('មិនដឹងម៉ោង','不知道')}</button></div><div class="err" role="alert"></div>`;
+      const [h,n]=f.querySelectorAll('input'),c=f.querySelector('.chip'),e=f.querySelector('.err');if(p.t){[h.value,n.value]=p.t.split(':')}c.classList.toggle('on',p.t===null);
+      const ch=()=>{h.value=num(h.value);n.value=num(n.value);const bad=+h.value>23||+n.value>59;e.textContent=bad?L('ម៉ោងពី ០០:០០ ដល់ ២៣:៥៩','请输入 00:00 到 23:59'):'';if(h.value&&n.value.length===2&&!bad)p.t=h.value.padStart(2,'0')+':'+n.value;else delete p.t;c.classList.remove('on');refresh(p.t!==undefined)};
+      h.oninput=()=>{ch();if(h.value.length===2&&+h.value<24)n.focus()};n.oninput=ch;c.onclick=()=>{p.t=null;h.value=n.value='';e.textContent='';c.classList.add('on');refresh(true)}}
+    if(k==='n'){f.innerHTML=`<label for="n">${T.n[0]}</label><div class="row"><input id="n" maxlength="20" autocomplete="off" placeholder="${title.ph}"><button class="chip">${L('យល់ព្រម','确定')}</button></div>`;
+      const i=f.querySelector('input'),c=f.querySelector('.chip');i.value=p.n||'';c.classList.toggle('on',!!p.n);
+      const go=()=>{const v=i.value.trim();if(!v){i.focus();return}p.n=v;c.classList.add('on');i.blur();refresh(true)};
+      c.onclick=go;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()};i.oninput=()=>{if(has('n')){delete p.n;c.classList.remove('on');refresh()}}}
+    if(focus){const i=f.querySelector('input');i&&i.focus({preventScroll:true})}}
+  order.filter(has).forEach(k=>add(k));refresh();nx.onclick=()=>full(p)&&go(S+1)}
+
+const STEPS=[
+ ()=>{const m=page(head(L('មូលហេតុបែកគ្នា','分手的原因'),L('ហេតុអ្វីបានជាយើងឃ្លាតឆ្ងាយពីគ្នា?','我们为什么会走散呢？'))+`<div class="list">${WHY.map((w,i)=>`<button class="pill${A.why===i?' on':''}">${w}</button>`).join('')}</div><button class="next" ${A.why===undefined?'disabled':''}>${NEXT}</button>`);
+  const b=m.querySelectorAll('.pill'),n=m.querySelector('.next');b.forEach((x,i)=>x.onclick=()=>{A.why=i;save();b.forEach(y=>y.classList.toggle('on',y===x));n.disabled=false});n.onclick=()=>go(1)},
+ ()=>{const m=page(head(L('អ្នកសុំបែក','提出分手的人'),L('នរណាជាអ្នកសុំបែកមុន?','是谁先提出分手的？'))+`<div class="two"><button class="pill${A.who==='me'?' on':''}" data-w="me">${L('ខ្ញុំ','我')}</button><button class="pill${A.who==='you'?' on':''}" data-w="you">${L('គាត់','对方')}</button></div>`);
+  m.querySelectorAll('.pill').forEach(x=>x.onclick=()=>{A.who=x.dataset.w;save();go(2)})},
+ ()=>{const w=A.when||['','',new Date().getFullYear()],m=page(head(L('ពេលបែកគ្នា','分手的时间'),L('បែកគ្នានៅពេលណា?','你们是什么时候分开的？'))+`<div class="row">${[[L('ថ្ងៃ','日'),2,'13'],[L('ខែ','月'),2,'06'],[L('ឆ្នាំ','年'),4,'2026']].map((x,i)=>`<label style="flex:${i===2?1.5:1};font-size:13px;color:#a9a6b8">${x[0]}<input class="num" inputmode="numeric" maxlength="${x[1]}" placeholder="${x[2]}" value="${w[i]||''}" style="margin-top:6px;color:#fff"></label>`).join('')}</div><div class="err" role="alert"></div><div class="hint">${L('បើមិនចាំថ្ងៃ ទុកចំហក៏បាន។ ត្រឹមខែ និងឆ្នាំគឺគ្រប់គ្រាន់ហើយ។','不记得哪一天可以留空，填月份和年份就够了。')}</div><button class="next">${NEXT}</button>`);
+  const I=[...m.querySelectorAll('input')],n=m.querySelector('.next'),e=m.querySelector('.err');
+  const ch=()=>{I.forEach(i=>i.value=num(i.value));const [d,mo,y]=I.map(i=>+i.value),done=mo&&I[2].value.length===4,ok=done&&okDate([d||1,mo,y]);e.textContent=done&&!ok?L('ថ្ងៃនេះមិនត្រឹមត្រូវទេ សូមពិនិត្យម្តងទៀត','日期不正确，请再检查一下'):'';n.disabled=!ok;if(ok)A.when=[d||'',mo,y];else delete A.when;save()};
+  I.forEach((i,k)=>i.oninput=()=>{ch();if(k<2&&i.value.length===2)I[k+1].focus()});ch();
+  n.onclick=()=>{page(`<div class="mid"><h1>${L('អរគុណដែលបានប្រាប់!<br>ឥឡូវប្រាប់ពីខ្លួនអ្នកបន្តិច។','谢谢你告诉我！<br>接下来说说你自己吧。')}</h1></div>`);setTimeout(()=>S===2&&go(3),1500)}},
+ ()=>person(A.me,['g','d','t','n'],{k:L('អំពីអ្នក','关于你'),ph:L('ឈ្មោះអ្នក','你的名字'),g:()=>L('អ្នកជាប្រុស ឬស្រី?','请选择你的性别'),d:()=>L('ថ្ងៃកំណើតរបស់អ្នក?','你的生日是哪一天？'),t:()=>L('អ្នកកើតម៉ោងប៉ុន្មាន?','你是几点出生的？'),n:()=>L('អ្នកឈ្មោះអ្វី?','你叫什么名字？')}),
+ ()=>{const m=page(head(L('នេះជារាសីរបស់អ្នក','这是你的命盘'),L(`រីករាយដែលបានស្គាល់<br>${esc(A.me.n)}`,`很高兴认识你，<br>${esc(A.me.n)}`))+card(A.me)+`<button class="next">${NEXT}</button>`);m.querySelector('.next').onclick=()=>go(5)},
+ ()=>{const N=()=>esc(A.you.n||'');person(A.you,['n','g','d','t'],{k:L('អំពីគាត់','关于对方'),ph:L('ឈ្មោះគាត់','对方的名字'),n:()=>L('គាត់ឈ្មោះអ្វី?','对方叫什么名字？'),g:()=>L(`${N()} ជាប្រុស ឬស្រី?`,`${N()} 的性别是？`),d:()=>L(`ថ្ងៃកំណើតរបស់ ${N()}?`,`${N()} 的生日是哪一天？`),t:()=>L(`${N()} កើតម៉ោងប៉ុន្មាន?`,`${N()} 是几点出生的？`)})},
+ ()=>{const m=page(head(L('រាសីរបស់គាត់','对方的命盘'),L(`សូមពិនិត្យព័ត៌មានរបស់<br>${esc(A.you.n)}`,`请确认 ${esc(A.you.n)} 的信息`))+card(A.you)+`<button class="next">${NEXT}</button>`);m.querySelector('.next').onclick=()=>go(7)},
+ ()=>{const m=page(head(L('កង្វល់របស់អ្នក មិនបង្ហាញឲ្យអ្នកដទៃឃើញទេ','你的烦恼不会让别人看到'),L('មានអ្វីនៅជាប់ក្នុងចិត្តទេ? (ស្រេចចិត្ត)','心里还有什么放不下的吗？（选填）'))+`<textarea maxlength="500" aria-label="${L('កង្វល់','烦恼')}" placeholder="${L('ប្រាប់ពីអារម្មណ៍នៅពេលនោះ ឬចិត្តដែលនៅសេសសល់...','说说当时的心情，或是还留在心里的话...')}">${esc(A.note||'')}</textarea><button class="next"></button>`),t=m.querySelector('textarea'),n=m.querySelector('.next');
+  const ch=()=>{A.note=t.value.trim();save();n.textContent=A.note?NEXT:L('រំលង','跳过')};t.oninput=ch;ch();n.onclick=()=>go(8)},
+ ()=>{const m=page(`<div class="bars"><i></i><i></i><i></i></div><h1>${L(`កំពុងមើលរាសីរបស់<br>${esc(A.me.n)} និង ${esc(A.you.n)}...`,`正在查看 ${esc(A.me.n)}<br>和 ${esc(A.you.n)} 的命盘...`)}</h1>${card(A.me)}${card(A.you)}<button class="next" disabled>${L('សូមរង់ចាំបន្តិច...','请稍等...')}</button>`),n=m.querySelector('.next');
+  m.querySelectorAll('.bars i').forEach((b,i)=>setTimeout(()=>b.classList.add('go'),60+i*1600));
+  setTimeout(()=>{m.querySelector('h1').innerHTML=L('រួចរាល់ហើយ!<br>ចុចដើម្បីមើលបន្ត','准备好了！<br>点击继续查看');n.textContent=L('មើលលទ្ធផល','查看结果');n.disabled=false;n.onclick=()=>location.href=REASEY},5000)}
+];
+/* furthest step the saved answers allow */
+function limit(){if(A.why===undefined)return 0;if(!A.who)return 1;if(!A.when)return 2;if(!full(A.me))return 3;if(!full(A.you))return 5;return 8}
+let S=0;
+function show(){S=Math.max(0,Math.min(+new URLSearchParams(location.search).get('s')||0,limit()));document.getElementById('bar').style.width=(S+1)/STEPS.length*100+'%';STEPS[S]()}
+function go(n){history.pushState(0,'','?s='+n);show()}
+document.getElementById('back').onclick=()=>{if(S===0)location.href='/reunion/';else go(S-1)};
+onpopstate=show;show();
+</script></body></html>
