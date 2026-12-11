@@ -57,4 +57,5 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll('.r').forEach(e=>io.observe(e));
 const st=document.getElementById('st'),end=document.getElementById('end');
 addEventListener('scroll',()=>{const y=scrollY,e=end.getBoundingClientRect().top;st.classList.toggle('on',y>600&&e>innerHeight*.6)});
-</script></body></html>
+</script><script src="/assets/home.js"></script>
+</body></html>

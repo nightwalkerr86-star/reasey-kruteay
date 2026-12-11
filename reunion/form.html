@@ -123,4 +123,5 @@ function show(){S=Math.max(0,Math.min(+new URLSearchParams(location.search).get(
 function go(n){history.pushState(0,'','?s='+n);show()}
 document.getElementById('back').onclick=()=>{if(S===0)location.href='/reunion/';else go(S-1)};
 onpopstate=show;show();
-</script></body></html>
+</script><script src="/assets/home.js" data-side="right"></script>
+</body></html>
