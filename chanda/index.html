@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="km" data-zh-title="珍达老师 · 复合占卜 | Reasey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>អ្នកគ្រូចន្ទា ទាយការជួបគ្នាវិញ – តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា? | Reasey</title>
 <meta property="og:image" content="/chanda/cover.webp">
 <style>
@@ -89,7 +89,8 @@ textarea.inp{min-height:96px;resize:none;font-size:14px;line-height:1.7}
 .price s{color:#777}.price .d{color:#ff7a9a}
 .sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0d0c12 30%);z-index:9}
 svg.ch{width:100%;height:auto;display:block}
-</style></head><body><div class="app">
+.lsw{top:60px!important;right:max(12px,calc(50vw - 208px))!important}body.talk .lsw{display:none}
+</style><script src="/assets/lang.js"></script></head><body><div class="app">
 
 <!-- LANDING + CHAT -->
 <div class="view on" id="vStage"><div class="stage">
@@ -98,9 +99,9 @@ svg.ch{width:100%;height:auto;display:block}
 <a class="ib back" href="/" id="backBtn" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <button class="ib snd" id="snd" aria-label="Sound"><svg id="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
 <div class="land" id="land"><img class="logo" src="/assets/reasey-logo.svg" alt="Reasey">
-<div class="ttl"><small>អ្នកគ្រូចន្ទា</small><b>ទាយការជួបគ្នាវិញ</b></div>
-<div class="sub">🌙 តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា?</div>
-<button class="btn" id="start">▶ ឲ្យអ្នកគ្រូចន្ទាមើលការជួបគ្នាវិញឲ្យអ្នក</button></div>
+<div class="ttl"><small data-zh="珍达老师">អ្នកគ្រូចន្ទា</small><b data-zh="复合占卜">ទាយការជួបគ្នាវិញ</b></div>
+<div class="sub" data-zh="🌙 你还要挽留 TA 到什么时候？">🌙 តើអ្នកនឹងតាមអង្វរគាត់ដល់ពេលណា?</div>
+<button class="btn" id="start" data-zh="▶ 请珍达老师为你占卜复合">▶ ឲ្យអ្នកគ្រូចន្ទាមើលការជួបគ្នាវិញឲ្យអ្នក</button></div>
 <div class="chat" id="chat" hidden><div class="log" id="log"></div><div id="ctl"></div></div>
 </div></div>
 
@@ -108,7 +109,7 @@ svg.ch{width:100%;height:auto;display:block}
 <div class="view" id="vLoad"><div class="ld">
 <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
 <div class="mid"><div id="ldCard" style="width:100%"></div><img class="cv" id="ldCover" src="cover.webp" alt=""></div>
-<div class="sheet"><p id="ldTxt"></p><button class="btn" id="ldBtn" disabled>កំពុងវិភាគ...</button></div>
+<div class="sheet"><p id="ldTxt"></p><button class="btn" id="ldBtn" disabled data-zh="分析中...">កំពុងវិភាគ...</button></div>
 </div></div>
 
 <!-- TEASER -->
@@ -119,21 +120,22 @@ svg.ch{width:100%;height:auto;display:block}
 <script>
 /* ===== settings you can change ===== */
 const CFG={
-  cta:'https://myreasey.com/',           // where the pay / consult button goes
+  cta:REASEY,           // where the pay / consult button goes
   price:'$19.99', discount:'-$10.00', final:'$9.99', // price block (set your real prices)
 };
 /* ================================== */
 const $=s=>document.querySelector(s),v=$('#v');
-const ANI=['ជូត','ឆ្លូវ','ខាល','ថោះ','រោង','ម្សាញ់','មមី','មមែ','វក','រកា','ច','កុរ'];
-const ELE=['លោហៈ','លោហៈ','ទឹក','ទឹក','ឈើ','ឈើ','ភ្លើង','ភ្លើង','ដី','ដី'];
-const DAY=['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+const ANI=LANG==='zh'?['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪']:['ជូត','ឆ្លូវ','ខាល','ថោះ','រោង','ម្សាញ់','មមី','មមែ','វក','រកា','ច','កុរ'];
+const ELE=LANG==='zh'?['金','金','水','水','木','木','火','火','土','土']:['លោហៈ','លោហៈ','ទឹក','ទឹក','ឈើ','ឈើ','ភ្លើង','ភ្លើង','ដី','ដី'];
+const DAY=LANG==='zh'?['星期日','星期一','星期二','星期三','星期四','星期五','星期六']:['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
 const DCOL=['#ff6b5b','#f1c14b','#c58df0','#5fd08a','#ff9f43','#6fa8ff','#9aa0b5'];
-const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
-const KN=n=>String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);
+const MON=LANG==='zh'?['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']:['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const KN=n=>LANG==='zh'?String(n):String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);
+const DT=d=>LANG==='zh'?`${d[0]}年${d[1]}月${d[2]}日`:`${KN(d[2])} ${MON[d[1]-1]} ${KN(d[0])}`;
 const esc=s=>String(s).replace(/[<>&"]/g,'');
 let A=JSON.parse(sessionStorage.getItem('chanda')||'{}');const save=()=>sessionStorage.setItem('chanda',JSON.stringify(A));
 function rasi(d){const [y,m,dd]=d;const dt=new Date(y,m-1,dd);return{ani:ANI[((y-4)%12+12)%12],ele:ELE[y%10],day:DAY[dt.getDay()],col:DCOL[dt.getDay()]}}
-function rasiCard(name,d,time){const r=rasi(d);return `<div class="hd">រាសីរបស់ ${esc(name)} · ${KN(d[2])} ${MON[d[1]-1]} ${KN(d[0])}${time?' · '+KN(time):' · មិនដឹងម៉ោង'}</div><div class="g"><div class="c"><small>ឆ្នាំ</small><b>${r.ani}</b></div><div class="c"><small>ធាតុ</small><b>${r.ele}</b></div><div class="c" style="box-shadow:inset 0 -3px 0 ${r.col}"><small>កើតថ្ងៃ</small><b>${r.day}</b></div></div>`}
+function rasiCard(name,d,time){const r=rasi(d);return `<div class="hd">${L('រាសីរបស់ '+esc(name),esc(name)+' 的命盘')} · ${DT(d)}${time?' · '+KN(time):L(' · មិនដឹងម៉ោង',' · 时辰不详')}</div><div class="g"><div class="c"><small>${L('ឆ្នាំ','生肖')}</small><b>${r.ani}</b></div><div class="c"><small>${L('ធាតុ','五行')}</small><b>${r.ele}</b></div><div class="c" style="box-shadow:inset 0 -3px 0 ${r.col}"><small>${L('កើតថ្ងៃ','出生日')}</small><b>${r.day}</b></div></div>`}
 
 /* sound */
 $('#snd').onclick=()=>{v.muted=!v.muted;v.play();$('#ic').innerHTML=v.muted?'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/>'};
@@ -151,59 +153,59 @@ function ask(html,bind){return new Promise(res=>{ctl.innerHTML='<div class="ctl"
 const choice=(opts,title)=>ask((title?`<h4>${title}</h4>`:'')+'<div class="row">'+opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'</div>',(c,done)=>c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>done(opts[b.dataset.i])));
 const radio=opts=>ask(opts.map((o,i)=>`<button class="rad" data-i="${i}">${o}</button>`).join(''),(c,done)=>c.querySelectorAll('.rad').forEach(b=>b.onclick=()=>done(opts[b.dataset.i])));
 const text=(ph,btn,title)=>ask((title||'')+`<div class="row"><input class="inp" maxlength="20" placeholder="${ph}"><button class="send">${btn}</button></div>`,(c,done)=>{const i=c.querySelector('input'),b=c.querySelector('.send');i.oninput=()=>b.classList.toggle('go',!!i.value.trim());const go=()=>{if(i.value.trim())done(i.value.trim())};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()};i.focus()});
-const dateQ=title=>ask(`<h4>${title}</h4><input class="inp" inputmode="numeric" placeholder="ថ្ងៃ.ខែ.ឆ្នាំ  (ឧ. 01.01.2000)" maxlength="10"><div class="row" style="margin-top:4px"><button class="opt" disabled>បញ្ជាក់</button></div>`,(c,done)=>{const i=c.querySelector('input'),b=c.querySelector('.opt');
+const dateQ=title=>ask(`<h4>${title}</h4><input class="inp" inputmode="numeric" placeholder="${L('ថ្ងៃ.ខែ.ឆ្នាំ  (ឧ. 01.01.2000)','日.月.年（例 31.01.2000）')}" maxlength="10"><div class="row" style="margin-top:4px"><button class="opt" disabled>${L('បញ្ជាក់','确认')}</button></div>`,(c,done)=>{const i=c.querySelector('input'),b=c.querySelector('.opt');
  const parse=()=>{const d=i.value.replace(/\D/g,'');if(d.length!=8)return null;const dd=+d.slice(0,2),mm=+d.slice(2,4),yy=+d.slice(4);const t=new Date(yy,mm-1,dd);return(yy>1930&&yy<=new Date().getFullYear()&&t.getMonth()==mm-1&&t.getDate()==dd)?[yy,mm,dd]:null};
  i.oninput=()=>{let d=i.value.replace(/\D/g,'').slice(0,8);i.value=d.length>4?d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4):d.length>2?d.slice(0,2)+'.'+d.slice(2):d;b.disabled=!parse();b.classList.toggle('sel',!b.disabled)};
  b.onclick=()=>{const p=parse();if(p)done(p)};i.focus()});
-const timeQ=title=>ask(`<h4>${title}</h4><div class="row" style="align-items:center"><input class="inp sm" inputmode="numeric" maxlength="2" placeholder="13"> <b>:</b> <input class="inp sm" inputmode="numeric" maxlength="2" placeholder="30"></div><div class="row"><button class="opt" data-k="0">មិនដឹងម៉ោងកើតទេ..</button><button class="opt" data-k="1">ម៉ោងនេះត្រឹមត្រូវ</button></div>`,(c,done)=>{const [h,m]=c.querySelectorAll('input');c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k=='0')return done(null);const hh=+h.value,mm=+(m.value||0);if(h.value===''||hh>23||mm>59){h.focus();return}done(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))})});
+const timeQ=title=>ask(`<h4>${title}</h4><div class="row" style="align-items:center"><input class="inp sm" inputmode="numeric" maxlength="2" placeholder="13"> <b>:</b> <input class="inp sm" inputmode="numeric" maxlength="2" placeholder="30"></div><div class="row"><button class="opt" data-k="0">${L('មិនដឹងម៉ោងកើតទេ..','不知道出生时间..')}</button><button class="opt" data-k="1">${L('ម៉ោងនេះត្រឹមត្រូវ','就是这个时间')}</button></div>`,(c,done)=>{const [h,m]=c.querySelectorAll('input');c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k=='0')return done(null);const hh=+h.value,mm=+(m.value||0);if(h.value===''||hh>23||mm>59){h.focus();return}done(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))})});
 
 async function runChat(){
  $('#chat').hidden=false;log.innerHTML='';A={};scene([0,6.2]);
- await say('សួស្តី,<br>កម្រមានអ្នកណាដើរមកដល់ទីនេះណាស់','បែកពីគាត់ហើយ ពិបាកចិត្តខ្លាំងមែនទេ?<br>ទ្រាំឈឺចាប់តែម្នាក់ឯង ពិតជាហត់ណាស់ 🥺','ផឹកតែម្លិះមួយកែវសិនទេ? 🍵<br>ខ្ញុំគួរហៅអ្នកថាអ្វីដែរ?');
- A.name=esc(await text('ខ្ញុំឈ្មោះ...','ប្រាប់','<h4>ខ្ញុំឈ្មោះ...</h4>'));me('ហៅខ្ញុំថា '+A.name+' ទៅ');
- await say(A.name+'…','អឺ។<br>ខ្ញុំនឹងចាំឈ្មោះនេះ។','ខ្ញុំហៅបងដោយស្និទ្ធស្នាលបានទេ?');
- A.me=await choice(['បងស្រី','បងប្រុស']);me(A.me);A.hon='បង';
- await say('ហិហិ ល្អណាស់! 🐥','បង '+A.name+' ប្រាប់ថ្ងៃកំណើតបានទេ?','ខ្ញុំចង់ស្គាល់បងបន្ថែមទៀតបន្តិច');
- A.d=await dateQ('ខ្ញុំកើតនៅ...');me(`ខ្ញុំកើតថ្ងៃទី ${KN(A.d[2])} ខែ${MON[A.d[1]-1]} ឆ្នាំ ${KN(A.d[0])}`);
- await say('អរគុណបង ☺️','ចុះម៉ោងកើតវិញ បងដឹងទេ?');
- A.t=await timeQ('ខ្ញុំកើតម៉ោង...');me(A.t?'ខ្ញុំកើតម៉ោង '+KN(A.t):'ខ្ញុំមិនដឹងម៉ោងកើតច្បាស់ទេ។');
+ await say(L('សួស្តី,<br>កម្រមានអ្នកណាដើរមកដល់ទីនេះណាស់','你好，<br>很少有人会走到这里呢'),L('បែកពីគាត់ហើយ ពិបាកចិត្តខ្លាំងមែនទេ?<br>ទ្រាំឈឺចាប់តែម្នាក់ឯង ពិតជាហត់ណាស់ 🥺','和 TA 分开后，心里很难受吧？<br>一个人硬撑着，真的很累 🥺'),L('ផឹកតែម្លិះមួយកែវសិនទេ? 🍵<br>ខ្ញុំគួរហៅអ្នកថាអ្វីដែរ?','先喝杯茉莉花茶吧？🍵<br>我该怎么称呼你呢？'));
+ A.name=esc(await text(L('ខ្ញុំឈ្មោះ...','我叫...'),L('ប្រាប់','告诉你'),L('<h4>ខ្ញុំឈ្មោះ...</h4>','<h4>我叫...</h4>')));me(L('ហៅខ្ញុំថា '+A.name+' ទៅ','叫我 '+A.name+' 吧'));
+ await say(A.name+'…',L('អឺ។<br>ខ្ញុំនឹងចាំឈ្មោះនេះ។','嗯。<br>我会记住这个名字的。'),L('ខ្ញុំហៅបងដោយស្និទ្ធស្នាលបានទេ?','我可以叫得亲切一点吗？'));
+ A.me=await choice([L('បងស្រី','姐姐'),L('បងប្រុស','哥哥')]);me(A.me);A.hon='បង';
+ await say(L('ហិហិ ល្អណាស់! 🐥','嘻嘻，太好了！🐥'),L('បង '+A.name+' ប្រាប់ថ្ងៃកំណើតបានទេ?',A.name+A.me+'，能告诉我你的生日吗？'),L('ខ្ញុំចង់ស្គាល់បងបន្ថែមទៀតបន្តិច','我想多了解你一点'));
+ A.d=await dateQ(L('ខ្ញុំកើតនៅ...','我的生日是...'));me(L(`ខ្ញុំកើតថ្ងៃទី ${KN(A.d[2])} ខែ${MON[A.d[1]-1]} ឆ្នាំ ${KN(A.d[0])}`,`我的生日是 ${DT(A.d)}`));
+ await say(L('អរគុណបង ☺️','谢谢你 ☺️'),L('ចុះម៉ោងកើតវិញ បងដឹងទេ?','那出生时间呢，你知道吗？'));
+ A.t=await timeQ(L('ខ្ញុំកើតម៉ោង...','我出生的时间是...'));me(A.t?L('ខ្ញុំកើតម៉ោង ','我出生于 ')+KN(A.t):L('ខ្ញុំមិនដឹងម៉ោងកើតច្បាស់ទេ។','我不太清楚出生时间。'));
  const c1=push(rasiCard(A.name,A.d,A.t),'rasi');await wait(900);
- await say('ល្អ ឥឡូវខ្ញុំអាចមើលរាសីបងបានហើយ','អ្វីដែលបងចង់ដឹង<br>ខ្ញុំនឹងបកស្រាយឲ្យអស់ ដោយមិនឲ្យស្តាយក្រោយ 🐥🧨','ឥឡូវដល់គាត់វិញ។<br>ខ្ញុំគួរហៅគាត់ថាអ្វី?');
- const p=await ask('<h4>គាត់ជា...</h4><div class="row"><button class="opt" data-g="ប្រុស">ប្រុស</button><button class="opt" data-g="ស្រី">ស្រី</button></div><div class="row"><input class="inp" maxlength="20" placeholder="ឈ្មោះគាត់"><button class="send">ប្រាប់</button></div>',(c,done)=>{let g='';const i=c.querySelector('input'),s=c.querySelector('.send');const chk=()=>s.classList.toggle('go',!!(g&&i.value.trim()));c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;c.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('sel',x==b));chk()});i.oninput=chk;s.onclick=()=>{if(g&&i.value.trim())done([g,i.value.trim()])}});
- A.pg=p[0];A.p=esc(p[1]);me('ហៅគាត់ថា '+A.p+' ទៅ\nគាត់ជា'+A.pg+'។');
- await say('ប្រាប់ថ្ងៃកំណើតរបស់ '+A.p+' ផងណា');
- A.pd=await dateQ('ថ្ងៃកំណើតរបស់ '+A.p+'...');me(`${A.p} កើតថ្ងៃទី ${KN(A.pd[2])} ខែ${MON[A.pd[1]-1]} ឆ្នាំ ${KN(A.pd[0])}`);
- await say('អរគុណបង ☺️','ចុះម៉ោងកើតរបស់គាត់វិញ បងដឹងទេ?<br>មិនដឹងច្បាស់ក៏មិនអីដែរ។');
- A.pt=await timeQ(A.p+' កើតម៉ោង...');me(A.pt?A.p+' កើតម៉ោង '+KN(A.pt):'ខ្ញុំមិនដឹងម៉ោងកើតរបស់គាត់ទេ។');
+ await say(L('ល្អ ឥឡូវខ្ញុំអាចមើលរាសីបងបានហើយ','好，现在我可以看你的命盘了'),L('អ្វីដែលបងចង់ដឹង<br>ខ្ញុំនឹងបកស្រាយឲ្យអស់ ដោយមិនឲ្យស្តាយក្រោយ 🐥🧨','你想知道的，<br>我都会讲清楚，不让你留遗憾 🐥🧨'),L('ឥឡូវដល់គាត់វិញ។<br>ខ្ញុំគួរហៅគាត់ថាអ្វី?','接下来说说 TA 吧。<br>我该怎么称呼 TA？'));
+ const p=await ask(`<h4>${L('គាត់ជា...','TA 是...')}</h4><div class="row"><button class="opt" data-g="ប្រុស">${L('ប្រុស','男生')}</button><button class="opt" data-g="ស្រី">${L('ស្រី','女生')}</button></div><div class="row"><input class="inp" maxlength="20" placeholder="${L('ឈ្មោះគាត់','TA 的名字')}"><button class="send">${L('ប្រាប់','告诉你')}</button></div>`,(c,done)=>{let g='';const i=c.querySelector('input'),s=c.querySelector('.send');const chk=()=>s.classList.toggle('go',!!(g&&i.value.trim()));c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;c.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('sel',x==b));chk()});i.oninput=chk;s.onclick=()=>{if(g&&i.value.trim())done([g,i.value.trim()])}});
+ A.pg=p[0];A.p=esc(p[1]);me(L('ហៅគាត់ថា '+A.p+' ទៅ\nគាត់ជា'+A.pg+'។','叫 TA '+A.p+' 吧\nTA 是'+(A.pg=='ប្រុស'?'男生':'女生')+'。'));
+ await say(L('ប្រាប់ថ្ងៃកំណើតរបស់ '+A.p+' ផងណា','也告诉我 '+A.p+' 的生日吧'));
+ A.pd=await dateQ(L('ថ្ងៃកំណើតរបស់ '+A.p+'...',A.p+' 的生日...'));me(L(`${A.p} កើតថ្ងៃទី ${KN(A.pd[2])} ខែ${MON[A.pd[1]-1]} ឆ្នាំ ${KN(A.pd[0])}`,`${A.p} 的生日是 ${DT(A.pd)}`));
+ await say(L('អរគុណបង ☺️','谢谢你 ☺️'),L('ចុះម៉ោងកើតរបស់គាត់វិញ បងដឹងទេ?<br>មិនដឹងច្បាស់ក៏មិនអីដែរ។','那 TA 的出生时间呢？<br>不清楚也没关系。'));
+ A.pt=await timeQ(L(A.p+' កើតម៉ោង...',A.p+' 的出生时间...'));me(A.pt?L(A.p+' កើតម៉ោង ',A.p+' 出生于 ')+KN(A.pt):L('ខ្ញុំមិនដឹងម៉ោងកើតរបស់គាត់ទេ។','我不知道 TA 的出生时间。'));
  push(rasiCard(A.p,A.pd,A.pt),'rasi');await wait(900);
  scene([6.2,16.2]);
- await say('ឥឡូវខ្ញុំសួរពីទំនាក់ទំនងអ្នកទាំងពីរបន្តិច។<br>បើមិនស្រួលចិត្ត រំលងក៏បាន','មុនបែកគ្នា អ្នកទាំងពីរជាអ្វីនឹងគ្នា?');
- A.rel=await radio(['កំពុងស្និទ្ធស្នាលគ្នា (មិនទាន់ជាសង្សារ)','ទំនាក់ទំនងមិនច្បាស់លាស់','សង្សារ','ប្តីប្រពន្ធ','មិនដឹង']);me(A.rel);
- await say('🥺','កន្លងមក បងពិបាកចិត្តច្រើនហើយ','ហេតុអ្វីបានជាបង និង '+A.p+' ឃ្លាតឆ្ងាយពីគ្នា?');
- A.why=await radio(['ចរិតខុសគ្នា និងឈ្លោះគ្នាញឹកញាប់','ចិត្តលែងស្រលាញ់ដូចមុន','ម្ខាងទៀតសុំបែកតែម្នាក់ឯង','ស្ថានភាពខាងក្រៅ (នៅឆ្ងាយ ការងារ ការសិក្សា)','ម្ខាងទៀតមានមនុស្សថ្មី']);me(A.why);
- await say('នរណាជាអ្នកសុំបែកមុន?','ចាំថាបែកគ្នា ឬឃ្លាតគ្នាប្រហែលពេលណាទេ?');
+ await say(L('ឥឡូវខ្ញុំសួរពីទំនាក់ទំនងអ្នកទាំងពីរបន្តិច។<br>បើមិនស្រួលចិត្ត រំលងក៏បាន','现在我想问问你们俩的关系。<br>不想细说的话，选「不知道」也可以'),L('មុនបែកគ្នា អ្នកទាំងពីរជាអ្វីនឹងគ្នា?','分开之前，你们是什么关系？'));
+ A.rel=await radio([L('កំពុងស្និទ្ធស្នាលគ្នា (មិនទាន់ជាសង្សារ)','暧昧中（还没正式交往）'),L('ទំនាក់ទំនងមិនច្បាស់លាស់','关系不明确'),L('សង្សារ','恋人'),L('ប្តីប្រពន្ធ','夫妻'),L('មិនដឹង','不知道')]);me(A.rel);
+ await say('🥺',L('កន្លងមក បងពិបាកចិត្តច្រើនហើយ','这段时间你受委屈了'),L('ហេតុអ្វីបានជាបង និង '+A.p+' ឃ្លាតឆ្ងាយពីគ្នា?','你和 '+A.p+' 为什么会走散呢？'));
+ A.why=await radio([L('ចរិតខុសគ្នា និងឈ្លោះគ្នាញឹកញាប់','性格不合，经常吵架'),L('ចិត្តលែងស្រលាញ់ដូចមុន','感情变淡了'),L('ម្ខាងទៀតសុំបែកតែម្នាក់ឯង','对方单方面提出分手'),L('ស្ថានភាពខាងក្រៅ (នៅឆ្ងាយ ការងារ ការសិក្សា)','外在原因（异地、工作、学业）'),L('ម្ខាងទៀតមានមនុស្សថ្មី','对方有了新欢')]);me(A.why);
+ await say(L('នរណាជាអ្នកសុំបែកមុន?','是谁先提出分手的？'),L('ចាំថាបែកគ្នា ឬឃ្លាតគ្នាប្រហែលពេលណាទេ?','还记得大概是什么时候分开的吗？'));
  const now=new Date();
- const br=await ask(`<div class="row"><button class="opt" data-w="ខ្ញុំ">ខ្ញុំ</button><button class="opt" data-w="គាត់">គាត់</button></div><div class="row" style="align-items:center;gap:6px"><input class="inp sm" inputmode="numeric" maxlength="4" value="${now.getFullYear()}" style="flex-basis:90px"> ឆ្នាំ <input class="inp sm" inputmode="numeric" maxlength="2" value="${now.getMonth()+1}"> ខែ</div><button class="wb" disabled>បែកគ្នាប្រហែលពេលនេះ...</button>`,(c,done)=>{let w='';const [y,m]=c.querySelectorAll('input'),s=c.querySelector('.wb');c.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=b.dataset.w;c.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('sel',x==b));s.disabled=false});s.onclick=()=>{const mm=Math.min(12,Math.max(1,+m.value||1));done([w,+y.value||now.getFullYear(),mm])}});
- A.who=br[0];A.bd=[br[1],br[2]];me((A.who=='ខ្ញុំ'?'ខ្ញុំ':'គាត់')+'ជាអ្នកសុំបែកមុន។\nប្រហែលខែ'+MON[br[2]-1]+' ឆ្នាំ '+KN(br[1]));
+ const br=await ask(`<div class="row"><button class="opt" data-w="ខ្ញុំ">${L('ខ្ញុំ','我')}</button><button class="opt" data-w="គាត់">${L('គាត់','TA')}</button></div><div class="row" style="align-items:center;gap:6px"><input class="inp sm" inputmode="numeric" maxlength="4" value="${now.getFullYear()}" style="flex-basis:90px"> ${L('ឆ្នាំ','年')} <input class="inp sm" inputmode="numeric" maxlength="2" value="${now.getMonth()+1}"> ${L('ខែ','月')}</div><button class="wb" disabled>${L('បែកគ្នាប្រហែលពេលនេះ...','大概是这个时候分开的...')}</button>`,(c,done)=>{let w='';const [y,m]=c.querySelectorAll('input'),s=c.querySelector('.wb');c.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=b.dataset.w;c.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('sel',x==b));s.disabled=false});s.onclick=()=>{const mm=Math.min(12,Math.max(1,+m.value||1));done([w,+y.value||now.getFullYear(),mm])}});
+ A.who=br[0];A.bd=[br[1],br[2]];me(L((A.who=='ខ្ញុំ'?'ខ្ញុំ':'គាត់')+'ជាអ្នកសុំបែកមុន។\nប្រហែលខែ'+MON[br[2]-1]+' ឆ្នាំ '+KN(br[1]),'是'+(A.who=='ខ្ញុំ'?'我':' TA ')+'先提分手的。\n大概在 '+br[1]+'年'+br[2]+'月'));
  scene([0,6.2]);
- await say('ឥឡូវនៅតែទាក់ទងគ្នាទេ?','ខ្ញុំនឹងប្រាប់យុទ្ធសាស្ត្រជួបគ្នាវិញ ឲ្យត្រូវនឹងស្ថានភាពបច្ចុប្បន្ន 🤫');
- A.now=await radio(['គាត់ប្លុកខ្ញុំ','មិនបានទាក់ទងគ្នាទេ','ទាក់ទងគ្នាម្តងម្កាល','ទាក់ទងគ្នាញឹកញាប់']);me(A.now);
- await say('ចុងក្រោយ មានរឿងអ្វីនៅជាប់ក្នុងចិត្ត<br>ដែលបងចង់ឲ្យខ្ញុំមើលជាពិសេសទេ?');
- A.note=await ask('<h4>មូលហេតុបែកគ្នា ឬកង្វល់ (ស្រេចចិត្ត)</h4><p class="n">កង្វល់របស់បង មិនបង្ហាញឲ្យអ្នកដទៃឃើញទេ។</p><textarea class="inp" maxlength="500" placeholder="ឧ. ខ្ញុំនិងសង្សារស្រលាញ់គ្នា ៣ ឆ្នាំ ឈ្លោះគ្នាញឹកញាប់ ទីបំផុតគាត់សុំបែកមុន។ បែកគ្នាបាន ២ ខែហើយ ខ្ញុំនៅតែនឹកគាត់។ បើខ្ញុំទាក់ទងគាត់មុន តើអាចត្រូវគ្នាវិញទេ?"></textarea><button class="wb">ចិត្តខ្ញុំមានត្រឹមនេះ</button>',(c,done)=>{c.querySelector('.wb').onclick=()=>done(c.querySelector('textarea').value.trim())});
- me(A.note||'ចិត្តខ្ញុំមានត្រឹមនេះ');
- await say('រឿងពិបាកៗ ប្រាប់ខ្ញុំត្រង់ៗបែបនេះ<br>អរគុណបងណាស់ 🥹','ចាំខ្ញុំមើលរាសីអ្នកទាំងពីរបន្តិចណា…');
+ await say(L('ឥឡូវនៅតែទាក់ទងគ្នាទេ?','现在还有联系吗？'),L('ខ្ញុំនឹងប្រាប់យុទ្ធសាស្ត្រជួបគ្នាវិញ ឲ្យត្រូវនឹងស្ថានភាពបច្ចុប្បន្ន 🤫','我会告诉你适合现状的复合策略 🤫'));
+ A.now=await radio([L('គាត់ប្លុកខ្ញុំ','TA 把我拉黑了'),L('មិនបានទាក់ទងគ្នាទេ','没有联系'),L('ទាក់ទងគ្នាម្តងម្កាល','偶尔联系'),L('ទាក់ទងគ្នាញឹកញាប់','经常联系')]);me(A.now);
+ await say(L('ចុងក្រោយ មានរឿងអ្វីនៅជាប់ក្នុងចិត្ត<br>ដែលបងចង់ឲ្យខ្ញុំមើលជាពិសេសទេ?','最后，心里还有什么放不下的，<br>想让我特别看看吗？'));
+ A.note=await ask(L('<h4>មូលហេតុបែកគ្នា ឬកង្វល់ (ស្រេចចិត្ត)</h4><p class="n">កង្វល់របស់បង មិនបង្ហាញឲ្យអ្នកដទៃឃើញទេ។</p><textarea class="inp" maxlength="500" placeholder="ឧ. ខ្ញុំនិងសង្សារស្រលាញ់គ្នា ៣ ឆ្នាំ ឈ្លោះគ្នាញឹកញាប់ ទីបំផុតគាត់សុំបែកមុន។ បែកគ្នាបាន ២ ខែហើយ ខ្ញុំនៅតែនឹកគាត់។ បើខ្ញុំទាក់ទងគាត់មុន តើអាចត្រូវគ្នាវិញទេ?"></textarea><button class="wb">ចិត្តខ្ញុំមានត្រឹមនេះ</button>','<h4>分手原因或烦恼（选填）</h4><p class="n">你的烦恼不会让别人看到。</p><textarea class="inp" maxlength="500" placeholder="例：我和恋人交往 3 年，经常吵架，最后 TA 提出了分手。分开 2 个月了，我还是很想 TA。如果我先联系，还能复合吗？"></textarea><button class="wb">我的心事就这些</button>'),(c,done)=>{c.querySelector('.wb').onclick=()=>done(c.querySelector('textarea').value.trim())});
+ me(A.note||L('ចិត្តខ្ញុំមានត្រឹមនេះ','我的心事就这些'));
+ await say(L('រឿងពិបាកៗ ប្រាប់ខ្ញុំត្រង់ៗបែបនេះ<br>អរគុណបងណាស់ 🥹','这么难开口的事都坦白告诉我，<br>真的谢谢你 🥹'),L('ចាំខ្ញុំមើលរាសីអ្នកទាំងពីរបន្តិចណា…','等我看看你们俩的命盘…'));
  save();await wait(900);go('loading');
 }
 
 /* ===== loading ===== */
 async function runLoad(){
  $('#ldCard').innerHTML=`<div class="rasi" style="width:100%;margin-bottom:10px">${rasiCard(A.name,A.d,A.t)}</div><div class="rasi" style="width:100%">${rasiCard(A.p,A.pd,A.pt)}</div>`;
- $('#ldTxt').innerHTML=`កំពុងវិភាគរាសីរបស់ <em>${A.name}</em><br>និង <em>${A.p}</em>...`;
+ $('#ldTxt').innerHTML=L(`កំពុងវិភាគរាសីរបស់ <em>${A.name}</em><br>និង <em>${A.p}</em>...`,`正在分析 <em>${A.name}</em><br>和 <em>${A.p}</em> 的命盘...`);
  const bars=document.querySelectorAll('.bars b');
  for(const b of bars){await wait(60);b.style.width='100%';await wait(2000)}
  $('#ldCard').style.display='none';$('#ldCover').style.display='block';
- $('#ldTxt').innerHTML='របាយការណ៍ទាយការជួបគ្នាវិញ<br>របស់អ្នកគ្រូចន្ទា រួចរាល់ហើយ!';
- const b=$('#ldBtn');b.disabled=false;b.textContent='មើលលទ្ធផល';b.onclick=()=>{location.href=CFG.cta};
+ $('#ldTxt').innerHTML=L('របាយការណ៍ទាយការជួបគ្នាវិញ<br>របស់អ្នកគ្រូចន្ទា រួចរាល់ហើយ!','珍达老师的复合占卜报告<br>已经准备好了！');
+ const b=$('#ldBtn');b.disabled=false;b.textContent=L('មើលលទ្ធផល','查看结果');b.onclick=()=>{location.href=CFG.cta};
 }
 
 /* ===== teaser ===== */
@@ -247,7 +249,7 @@ function runTz(){
   <a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a>
   ${chap}</section>
  <section class="pic" style="background-image:url(img/C4.webp)"><div class="sec"><h2>មកណា<br>${n} 🐱</h2><p>ខ្ញុំរង់ចាំ :)</p></div></section>
- <section class="sec" style="padding-top:10px"><a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a><a href="https://myreasey.com/" style="display:block;margin-top:16px;color:#999;font-size:14px">ត្រឡប់ទៅទំព័រដើម Reasey</a></section>`;
+ <section class="sec" style="padding-top:10px"><a class="btn cta" href="#">▶ ពិគ្រោះការជួបគ្នាវិញជាមួយអ្នកគ្រូចន្ទា</a><a href="${REASEY}" style="display:block;margin-top:16px;color:#999;font-size:14px">ត្រឡប់ទៅទំព័រដើម Reasey</a></section>`;
  document.querySelectorAll('.cta,#ctaSticky').forEach(a=>a.href=CFG.cta);
  scrollTo(0,0);
 }
@@ -258,6 +260,7 @@ function go(step){history.pushState(0,'','?step='+step);route()}
 let chatStarted=false;
 function route(){
  const st=new URLSearchParams(location.search).get('step');
+ document.body.classList.toggle('talk',!!st);
  const ready=A.name&&A.p&&A.d&&A.pd;
  if(st=='teaser'&&ready){show('vTz');v.pause();runTz()}
  else if(st=='loading'&&ready){show('vLoad');v.pause();runLoad()}
