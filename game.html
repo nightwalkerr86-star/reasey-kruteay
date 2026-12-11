@@ -2,6 +2,14 @@
 <html lang="km">
 <head>
 <meta charset="utf-8">
+<script>
+/* Old open copies of stories 2 and 3 still link here. Send those visitors where the story goes now. */
+(()=>{try{const r=new URL(document.referrer);if(r.origin!==location.origin)return;
+const zh=localStorage.getItem('lang')==='zh'?'zh':'km';
+if(r.pathname.startsWith('/reunion/'))location.replace('/reunion/form.html');
+else if(r.pathname.startsWith('/chanda/'))location.replace('https://myreasey.com/?lang='+zh);}catch(e){}})();
+</script>
+<script src="/assets/fresh.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>រាសី · លោកគ្រូទាយ</title>
 <!-- Link preview (Facebook, Messenger, Telegram…). Replace SITE_URL with the live address, e.g. https://reasey-fortune.vercel.app -->
