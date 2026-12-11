@@ -57,7 +57,7 @@ textarea.inp{min-height:96px;resize:none;font-size:14px;line-height:1.7}
 .rasi .c small{display:block;font-size:11px;color:#aaa}.rasi .c b{display:block;font-size:15px;margin-top:2px}
 /* loading */
 .ld{min-height:100dvh;display:flex;flex-direction:column;background:#121214}
-.bars{display:flex;gap:5px;padding:calc(64px + env(safe-area-inset-top)) 16px 14px}.bars i{flex:1;height:3px;border-radius:2px;background:#333;overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff;transition:width 2s linear}
+.bars{display:flex;gap:5px;padding:14px 16px}.bars i{flex:1;height:3px;border-radius:2px;background:#333;overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff;transition:width 2s linear}
 .ld .mid{flex:1;display:grid;place-items:center;padding:20px}
 .ld .cv{width:78%;max-height:58dvh;object-fit:cover;object-position:center 20%;border-radius:16px;box-shadow:0 10px 40px rgba(123,92,240,.35);display:none}
 .ld .sheet{background:#1e1e22;border-radius:22px 22px 0 0;padding:22px 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
@@ -96,6 +96,7 @@ svg.ch{width:100%;height:auto;display:block}
 <div class="view on" id="vStage"><div class="stage">
 <video id="v" src="intro.mp4" poster="poster.jpg" autoplay muted loop playsinline></video>
 <div class="shade"></div>
+<a class="ib back" href="/" id="backBtn" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <button class="ib snd" id="snd" aria-label="Sound"><svg id="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
 <div class="land" id="land"><img class="logo" src="/assets/reasey-logo.svg" alt="Reasey">
 <div class="ttl"><small data-zh="珍达老师">អ្នកគ្រូចន្ទា</small><b data-zh="复合占卜">ទាយការជួបគ្នាវិញ</b></div>
@@ -270,5 +271,4 @@ $('#start').onclick=()=>go('input');
 onpopstate=()=>{chatStarted=false;route()};
 route();
 </script>
-<script src="/assets/home.js" data-w="440"></script>
 </body></html>
