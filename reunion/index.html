@@ -15,13 +15,14 @@ body{max-width:480px;margin:auto;background:#0b0a0e;color:#fff;font-family:R,san
 .box{width:85%;padding:16px 10px;background:linear-gradient(90deg,#1e3f9a,#0c1a46);border:1px solid #3c5fc8;font-size:19px;line-height:1.6;position:relative;margin-bottom:28px}
 .box:after{content:'';position:absolute;left:50%;bottom:-14px;margin-left:-9px;border:9px solid transparent;border-top:7px solid #1a3070}
 .clock{position:absolute;width:260px;opacity:.3}
-.cta{display:inline-block;padding:16px 40px;border-radius:40px;background:linear-gradient(#f6c686,#c8893a);color:#3a0d0d;font-family:B;font-size:22px;text-decoration:none;box-shadow:0 0 30px #f6c68666;animation:p 1.8s infinite}
+.cta{display:inline-block;text-shadow:none;padding:16px 40px;border-radius:40px;background:linear-gradient(#f6c686,#c8893a);color:#3a0d0d;font-family:B;font-size:22px;text-decoration:none;box-shadow:0 0 30px #f6c68666;animation:p 1.8s infinite}
 @keyframes p{50%{transform:scale(1.06)}}
 .r{opacity:0;transform:translateY(30px);transition:1s}.r.on{opacity:1;transform:none}
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(transparent,#0b0a0e 40%);z-index:9;opacity:0;pointer-events:none;transition:.4s}
 .sticky.on{opacity:1;pointer-events:auto}.sticky .cta{animation:none;font-size:18px;padding:12px 30px}
 .hint{position:absolute;bottom:14px;left:0;right:0;z-index:3;font-size:14px;color:#ccc;animation:h 1.5s infinite}@keyframes h{50%{transform:translateY(6px);opacity:.5}}
-</style><script src="/assets/lang.js"></script></head><body>
+.sticky{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+</style><script src="/assets/lang.js?v=2"></script></head><body>
 <div class="img" style="background-image:url(img/1.webp)">
  <div class="t big r" style="top:7%" data-zh="我们分手了，">យើងបែកគ្នាហើយ,</div>
  <div class="t big r" style="bottom:7%" data-zh="还能<br>复合吗..？">តើអាចជួបគ្នាវិញ<br>បានទេ..?</div><div class="hint" data-zh="⌄ 向下滑动">⌄ អូសចុះក្រោម</div></div>
@@ -45,9 +46,9 @@ body{max-width:480px;margin:auto;background:#0b0a0e;color:#fff;font-family:R,san
 <div class="img" id="end" style="background-image:url(img/5.webp)">
  <div class="t mid r" style="bottom:27%" data-zh="占卜师团队为你解读">ក្រុមគ្រូរាសីជួយមើលឲ្យអ្នក</div>
  <div class="t big r" style="bottom:12%;font-size:30px" data-zh="找到<br>重新在一起的关键">ស្វែងរកគន្លឹះ<br>ដើម្បីត្រឡប់មកជួបគ្នាវិញ</div>
- <div class="t" style="bottom:2%"><a class="cta" href="/game.html" data-zh="👉 立即占卜">👉 មើលរាសីឥឡូវនេះ</a></div></div>
+ <div class="t" style="bottom:2%"><a class="cta" href="https://myreasey.com/" data-zh="👉 立即占卜">👉 មើលរាសីឥឡូវនេះ</a></div></div>
 <div style="height:90px"></div>
-<div class="sticky" id="st"><a class="cta" href="/game.html" data-zh="👉 立即占卜爱情运">👉 មើលរាសីស្នេហ៍ឥឡូវនេះ</a></div>
+<div class="sticky" id="st"><a class="cta" href="https://myreasey.com/" data-zh="👉 立即占卜爱情运">👉 មើលរាសីស្នេហ៍ឥឡូវនេះ</a></div>
 <script>
 const R=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'],NS='http://www.w3.org/2000/svg';
 document.querySelectorAll('svg g').forEach((g,k)=>{R.forEach((r,i)=>{const a=i*Math.PI/6,t=document.createElementNS(NS,'text');t.setAttribute('x',Math.sin(a)*78);t.setAttribute('y',-Math.cos(a)*78+6);t.textContent=r;g.appendChild(t)});
