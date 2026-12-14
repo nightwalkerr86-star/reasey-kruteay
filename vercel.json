@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/game.html", "destination": "/kru", "permanent": true },
+    { "source": "/kru/", "destination": "/kru", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/kru", "destination": "/game.html" }
+  ]
+}
