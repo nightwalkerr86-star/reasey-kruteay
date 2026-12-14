@@ -8,14 +8,16 @@
 *{box-sizing:border-box;margin:0}
 html,body{background:#000;font-family:Bt,sans-serif;color:#fff}
 :root{--ac:#7b5cf0;--lv:#c4adf0}
-.app{position:relative;max-width:440px;margin:0 auto;background:#000;min-height:100dvh}
+.app{position:relative;max-width:480px;margin:0 auto;background:#000;min-height:100dvh}
 .view{display:none}.view.on{display:block}
 /* stage (landing + chat) */
 .stage{position:relative;height:100dvh;overflow:hidden}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 16%,transparent 35%,rgba(0,0,0,.82) 78%);pointer-events:none}
 .ib{position:absolute;top:14px;z-index:6;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none}
-.back{left:12px}.snd{right:12px}
+.back{left:12px;z-index:30;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25)}.snd{right:12px}
+/* loading screen: leave room for the back arrow next to the bars */
+#vLoad .bars{padding:30px 16px 14px 60px}
 .land{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 20%,transparent 50%,rgba(0,0,0,.9) 88%);transition:opacity .5s}
 .land.off{opacity:0;pointer-events:none}
 .logo{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:26px}
@@ -87,16 +89,17 @@ textarea.inp{min-height:96px;resize:none;font-size:14px;line-height:1.7}
 .price{background:#17151f;border:1px solid #3a3150;border-radius:16px;padding:18px;text-align:left;margin:10px 0}
 .price .r{display:flex;justify-content:space-between;font-size:14px;color:#bbb;padding:4px 0}.price .r.f{color:#fff;font-weight:700;font-size:17px;border-top:1px solid #2a2635;margin-top:6px;padding-top:10px}
 .price s{color:#777}.price .d{color:#ff7a9a}
-.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0d0c12 30%);z-index:9}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0d0c12 30%);z-index:9}
 svg.ch{width:100%;height:auto;display:block}
-:root{--lsw-w:220px}.land{padding-bottom:calc(50px + env(safe-area-inset-bottom))}body.talk .lsw{display:none}
+.land{padding-bottom:calc(50px + env(safe-area-inset-bottom))}body.talk .lsw{display:none}
 </style><script src="/assets/lang.js?v=3" data-story="chanda"></script><script src="/assets/fresh.js"></script></head><body><div class="app">
 
 <!-- LANDING + CHAT -->
+<a class="ib back" href="/" id="backBtn" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <div class="view on" id="vStage"><div class="stage">
 <video id="v" src="intro.mp4" poster="poster.jpg" autoplay muted loop playsinline></video>
 <div class="shade"></div>
-<a class="ib back" href="/" id="backBtn" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+
 <button class="ib snd" id="snd" aria-label="Sound"><svg id="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
 <div class="land" id="land"><img class="logo" src="/assets/reasey-logo.svg" alt="Reasey">
 <div class="ttl"><small data-zh="珍达老师">អ្នកគ្រូចន្ទា</small><b data-zh="复合占卜">ទាយការជួបគ្នាវិញ</b></div>
@@ -257,6 +260,8 @@ function runTz(){
 /* ===== router (?step=input | loading | teaser) ===== */
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==id))}
 function go(step){history.pushState(0,'','?step='+step);route()}
+/* back: from the chat or loading screen go to Chanda's first screen; from there go home */
+$('#backBtn').onclick=e=>{if(!new URLSearchParams(location.search).get('step'))return;e.preventDefault();history.pushState(0,'',location.pathname);route()};
 let chatStarted=false;
 function route(){
  const st=new URLSearchParams(location.search).get('step');
